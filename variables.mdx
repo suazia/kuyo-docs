@@ -1,0 +1,530 @@
+---
+title: "Variables"
+description: "Every variable you can use in templates and messages"
+"og:image": "https://media.kuyo.bot/docs-standard.png"
+icon: "variable"
+hideFooterPagination: true
+---
+<Note>
+  You can also access this with **/resources variables**.
+</Note>
+
+<AccordionGroup>
+  <Accordion title="Modifiers">
+    | Variable             | What it does                                                                                              |
+    | -------------------- | --------------------------------------------------------------------------------------------------------- |
+    | `{variable.orempty}` | Hide the line when the value is empty, or when it is `none`, `unknown` or `not boosting`.                 |
+    | `{variable_name}`    | Variables with dots also work with underscores, like `{user_mention}`. In templates, `{user_name}` is the display name. |
+  </Accordion>
+
+  <Accordion title="User">
+    | Variable                  | What it does                                      |
+    | ------------------------- | ------------------------------------------------- |
+    | `{user}`                  | Display name (nickname if set).                   |
+    | `{user.display}`          | Display name (same as `{user}`).                  |
+    | `{user.name}`             | Account username (also `{username}`).             |
+    | `{user.id}`               | User id as text.                                  |
+    | `{user.mention}`          | Mention the user.                                 |
+    | `{user.avatar}`           | Avatar image url.                                 |
+    | `{user.badges}`           | Discord badge emojis.                             |
+    | `{bot.name}`              | Bot username.                                     |
+    | `{bot.avatar}`            | Bot avatar url.                                   |
+    | `{user.banner}`           | User banner url.                                  |
+    | `{user.nickname}`         | Server nickname, or their username if they have none. |
+    | `{user.join.date}`        | Date the user joined the server.                  |
+    | `{user.join.datetime}`    | Date and time the user joined.                    |
+    | `{user.joined.at}`        | Relative Discord timestamp for join time.         |
+    | `{user.account.age}`      | Date the Discord account was created.             |
+    | `{user.created.at}`       | Account created as a Discord date timestamp.      |
+    | `{user.bot}`              | Yes or no if the user is a bot.                   |
+    | `{user.color}`            | Top role color as hex.                            |
+    | `{user.top.role}`         | Name of the user's top role.                      |
+    | `{user.top.role.name}`    | Same as `{user.top.role}`.                        |
+    | `{user.top.role.mention}` | Mention of the user's top role.                   |
+    | `{user.roles}`            | User's roles with mentions.                       |
+    | `{user.roles.name}`       | User's role names.                                |
+    | `{user.roles.mention}`    | Same as `{user.roles}`.                           |
+    | `{user.roles.id}`         | User's role ids.                                  |
+    | `{roles}`                 | Member role mentions when a member is in context. |
+    | `{user.joined}`           | Joined server as a Discord date timestamp.        |
+    | `{user.boost.since}`      | Date the user started boosting this server.       |
+    | `{user.boost.since.at}`   | Boost start as a Discord date timestamp.          |
+    | `{join.position}`         | Member count as an ordinal, like 1,234th. Welcome and goodbye only. |
+  </Accordion>
+
+  <Accordion title="Server">
+    | Variable                      | What it does                                   |
+    | ----------------------------- | ---------------------------------------------- |
+    | `{server.name}`               | Server name (also `{guild.name}`).             |
+    | `{guild.id}`                  | Same as `{server.id}`.                         |
+    | `{guild.count}`               | Same as `{member.count}`.                      |
+    | `{guild.icon}`                | Same as `{server.icon}`.                       |
+    | `{guild.banner}`              | Same as `{server.banner}`.                     |
+    | `{member.count}`              | Member count.                                  |
+    | `{server.icon}`               | Server icon url (empty if none).               |
+    | `{server.banner}`             | Server banner url (empty if none).             |
+    | `{server.id}`                 | Server id.                                     |
+    | `{server.owner}`              | Server owner mention.                          |
+    | `{server.owner.mention}`      | Same as `{server.owner}`.                      |
+    | `{server.owner.name}`         | Server owner username.                         |
+    | `{server.owner.id}`           | Server owner id.                               |
+    | `{server.created}`            | Date the server was created.                   |
+    | `{server.created.at}`         | Server created as a Discord date timestamp.    |
+    | `{server.role.count}`         | Number of roles in the server.                 |
+    | `{server.channel.count}`      | Number of channels in the server.              |
+    | `{server.verification.level}` | Server verification level.                     |
+    | `{server.vanity}`             | Custom vanity invite slug, or none if not set. |
+    | `{bot.joined.at}`             | When the bot joined this server.               |
+  </Accordion>
+
+  <Accordion title="Channel">
+    | Variable                  | What it does                                                             |
+    | ------------------------- | ------------------------------------------------------------------------ |
+    | `{channel.name}`          | Channel name, or unknown in DMs.                                         |
+    | `{channel.mention}`       | Channel mention, or unknown in DMs.                                      |
+    | `{channel.id}`            | Channel id.                                                              |
+    | `{channel.topic}`         | Channel topic if set.                                                    |
+    | `{channel.type}`          | Channel type like text or voice.                                         |
+    | `{channel.category}`      | Category channel name if set.                                            |
+    | `{channel.category.name}` | Same as `{channel.category}`.                                            |
+    | `{date}`                  | Current date in UTC, like December 17, 2026.                             |
+    | `{time}`                  | Current time in UTC, like 03:04 PM.                                      |
+    | `{timestamp}`             | Relative Discord timestamp for now.                                      |
+    | `{random:1:100}`          | Random integer inclusive, swap digits for any range like `{random:0:9}`. |
+  </Accordion>
+
+  <Accordion title="Boost">
+    | Variable                  | What it does                                                    |
+    | ------------------------- | --------------------------------------------------------------- |
+    | `{boost.count}`           | Boost count.                                                    |
+    | `{boost.tier}`            | Boost tier 0 through 3.                                         |
+    | `{boost.next.level}`      | Next boost level.                                               |
+    | `{boost.needed}`          | Boosts needed to reach the next level (also `{boosts.needed}`). |
+    | `{boosts.needed}`         | Same as `{boost.needed}`.                                       |
+    | `{user.boost.count}`      | Number of boosts they just added (like 2). In level up, level down and unboost messages it is 1. |
+    | `{boost.level}`           | Boost level for this message.                                   |
+    | `{boost.previous.level}`  | Boost level before this level up or level down.                 |
+    | `{boost.duration}`        | How long they've been boosting.                                 |
+    | `{roles.added}`           | Award roles given on boost. On level up and level down it lists your award roles, or none. |
+    | `{roles.added.name}`      | Award role names.                                               |
+    | `{roles.added.mention}`   | Award roles with mentions.                                      |
+    | `{roles.added.id}`        | Award role ids.                                                 |
+    | `{roles.removed}`         | Award roles removed on unboost.                                 |
+    | `{roles.removed.name}`    | Removed award role names.                                       |
+    | `{roles.removed.mention}` | Removed award roles with mentions.                              |
+    | `{roles.removed.id}`      | Removed award role ids.                                         |
+  </Accordion>
+
+  <Accordion title="Layout and roles">
+    | Variable                        | What it does                                                                                     |
+    | ------------------------------- | ------------------------------------------------------------------------------------------------ |
+    | `{separator}`                   | Thin v2 divider.                                                                                 |
+    | `{separator.large}`             | Big v2 gap with a line.                                                                          |
+    | `{separator.empty}`             | Thin v2 gap with no line.                                                                        |
+    | `{separator.empty.large}`       | Big v2 gap with no line.                                                                         |
+    | `{image}`                       | First image in the template.                                                                     |
+    | `{image1} through {image15}`    | Numbered image slots from manage images.                                                         |
+    | `{gallery: {image1}, {image2}}` | Up to 4 manage images side by side, extras start another gallery.                                |
+    | `{collapse: title \| description}` | A title people click to show the text under it. Put `{/collapse}` after the text. The description is optional. V2 templates only. |
+    | `{collapse.open: title}`        | Same as `{collapse: title}`, but it starts open.                                                 |
+    | `{color:#5865f2}`               | Accent color for a v2 log container. Only works on its own line in log style messages, like logs and moderation messages. |
+    | `{thumbnail:url}`               | Small image on the right of a log, often `{user.avatar}`. Same rule as `{color}`.                |
+    | `{image:url}`                   | Full width image in a log. Same rule as `{color}`.                                               |
+    | `{gallery}`                     | Images on the next lines sit side by side, or every image on the log when the line stands alone. Same rule as `{color}`. |
+    | `{roles.added}`                 | Roles added by this action.                                                                      |
+    | `{roles.added.name}`            | Added role names.                                                                                |
+    | `{roles.added.mention}`         | Added roles with mentions.                                                                       |
+    | `{roles.added.id}`              | Added role ids.                                                                                  |
+    | `{roles.removed}`               | Roles removed by this action.                                                                    |
+    | `{roles.removed.name}`          | Removed role names.                                                                              |
+    | `{roles.removed.mention}`       | Removed roles with mentions.                                                                     |
+    | `{roles.removed.id}`            | Removed role ids.                                                                                |
+  </Accordion>
+
+  <Accordion title="Panels">
+    | Variable                  | What it does                                                     |
+    | ------------------------- | ---------------------------------------------------------------- |
+    | `{separator}`             | Thin v2 line.                                                    |
+    | `{separator.large}`       | Big v2 gap with a line.                                          |
+    | `{separator.empty}`       | Thin v2 gap with no line.                                        |
+    | `{separator.empty.large}` | Big v2 gap with no line.                                         |
+    | `{panel.name}`            | Panel title.                                                     |
+    | `{cooldown.remaining}`    | Cooldown message only.                                           |
+    | `{application.status}`    | Pending, accepted, denied, etc.                                  |
+    | `{panel.status}`          | Open, paused, or closed.                                         |
+    | `{panel.requirements}`    | Requirements on the panel, or what they failed.                  |
+    | `{panel.filters}`         | Filters on the panel, or what they failed.                       |
+    | `{panel.caps}`            | Cap message only.                                                |
+    | `{quiet.hours}`           | Quiet hours message only.                                        |
+    | `{roles.added}`           | Roles added by the decision, in the accept, deny and hold DMs.   |
+    | `{roles.added.name}`      | Added role names.                                                |
+    | `{roles.added.mention}`   | Added roles with mentions.                                       |
+    | `{roles.added.id}`        | Added role ids.                                                  |
+    | `{roles.removed}`         | Roles removed by the decision, in the accept, deny and hold DMs. |
+    | `{roles.removed.name}`    | Removed role names.                                              |
+    | `{roles.removed.mention}` | Removed roles with mentions.                                     |
+    | `{roles.removed.id}`      | Removed role ids.                                                |
+    | `{role.triggers}`         | Roles about to change, confirm buttons.                          |
+    | `{role.triggers.name}`    | Trigger role names.                                              |
+    | `{role.triggers.mention}` | Trigger roles with mentions.                                     |
+    | `{role.triggers.id}`      | Trigger role ids.                                                |
+    | `{review.roles}`          | Notify pings on submission.                                      |
+    | `{review.roles.name}`     | Notify role names.                                               |
+    | `{review.roles.mention}`  | Notify role mentions.                                            |
+    | `{review.roles.id}`       | Notify role ids.                                                 |
+    | `{new.container}`         | Starts another v2 container.                                     |
+    | `{application.answers}`   | Applicant answers.                                               |
+    | `{suspicious.warning}`    | Suspicious flag on a submission.                                 |
+    | `{reason}`                | Decision DMs and blacklist.                                      |
+    | `{timestamp}`             | When it happened, in submission and received messages only.     |
+    | `{user.display}`          | Applicant name.                                                  |
+    | `{reviewer}`              | Staff who reviewed.                                              |
+    | `{reviewer.name}`         | Same as reviewer.                                                |
+    | `{reviewer.username}`     | Reviewer username.                                               |
+    | `{reviewer.nickname}`     | Reviewer nickname.                                               |
+    | `{reviewer.id}`           | Reviewer id.                                                     |
+    | `{reviewer.mention}`      | Ping reviewer.                                                   |
+    | `{reviewer.avatar}`       | Reviewer avatar.                                                 |
+    | `{reviewer.banner}`       | Reviewer banner.                                                 |
+    | `{level}`                 | Applicant level when leveling is on.                             |
+    | `{xp}`                    | Applicant total XP.                                              |
+    | `{rank}`                  | Applicant rank.                                                  |
+    | `{progress}`              | Percent toward the next level.                                   |
+    | `{level.image}`           | Level bar image, and the rest of the levels list works here too. |
+    | `{button1}`               | Hub message only. Apply button for the first panel, up to `{button25}`. |
+    | `{button1.side}`          | Hub message only. The same apply button, placed next to the text. |
+    | `{dropdown}`              | Hub message only. The apply dropdown.                            |
+    | `{upvote_count}`          | Vote button label only. Up votes so far, also `{downvote_count}`. |
+    | `{yes_count}`             | Vote button label only. Yes votes so far, also `{maybe_count}` and `{no_count}`. |
+
+    The reviewer variables only work in the accepted, denied and on hold messages in the review channel. A panel variable used in a message it doesn't belong to shows **Not available**.
+  </Accordion>
+
+  <Accordion title="Autoresponder">
+    | Variable           | What it does                                                     |
+    | ------------------ | ---------------------------------------------------------------- |
+    | `{args}`           | Full text after the matched trigger.                             |
+    | `{arg1}`           | First word after the trigger.                                    |
+    | `{arg2}`           | Second word after the trigger, up to `{arg10}`.                  |
+    | `{arg.line.1}`     | First full line after the trigger.                               |
+    | `{arg.line.2}`     | Second full line after the trigger, up to `{arg.line.10}`.       |
+    | `{target.mention}` | Mention of the first user mentioned in the trigger message.      |
+    | `{target.name}`    | Username of that mentioned user.                                 |
+    | `{target.id}`      | Id of that mentioned user as text.                               |
+    | `{level}`          | Level of the person who triggered this when leveling is on.      |
+    | `{xp}`             | Their total XP.                                                  |
+    | `{rank}`           | Their rank.                                                      |
+    | `{progress}`       | Percent toward the next level.                                   |
+    | `{level.image}`    | Level bar image, and the rest of the levels list works here too. |
+  </Accordion>
+
+  <Accordion title="Counter">
+    | Variable             | What it does                                              |
+    | -------------------- | --------------------------------------------------------- |
+    | `{counter}`          | Same as `{counter.count}`.                                |
+    | `{counter.count}`    | Total after this word counter change.                     |
+    | `{counter.word}`     | The watched word or phrase for this counter.              |
+    | `{counter.subtract}` | The word that lowers the count (empty when none is set).  |
+    | `{counter.added}`    | How many times the watched word counted in this message.  |
+    | `{counter.removed}`  | How many times the subtract word counted in this message. |
+  </Accordion>
+
+  <Accordion title="Honeypot">
+    | Variable            | What it does                                                           |
+    | ------------------- | ---------------------------------------------------------------------- |
+    | `{punishment}`      | Every punishment on this trap, like Ban + Report to Mods.              |
+    | `{punishment.past}` | The main punishment in past tense, like banned.                        |
+    | `{duration}`        | How long it lasts, like 24 hours for a timeout or Permanent for a ban. |
+    | `{invite}`          | An invite back to the server, only on Soft Ban and Kick.               |
+    | `{trapped}`         | How many accounts were caught for this trap channel (channel warning). |
+    | `{report.roles}`    | Mentions from roles you pick for mod reports.                          |
+    | `{user.display}`    | Display name of the member who tripped the trap.                       |
+    | `{content}`         | Short summary of the message that tripped the trap.                    |
+    | `{WARNING}`         | Warning emoji token for honeypot copy.                                 |
+    | `{STAR}`            | Star emoji token for honeypot copy.                                    |
+    | `{guild.name}`      | Server name.                                                           |
+
+    The server variables work here too, and so do `{user.mention}`, `{user.name}`, `{user.id}`, `{user.avatar}`, `{channel.mention}` and `{channel.name}`.
+  </Accordion>
+
+  <Accordion title="Automod">
+    | Variable                  | What it does                                                          |
+    | ------------------------- | --------------------------------------------------------------------- |
+    | `{rule.name}`             | The name of the rule that caught it.                                  |
+    | `{filter}`                | The module that caught it, like Member Spam (also `{matched}`).       |
+    | `{message.content}`       | The text of the message that tripped the rule.                        |
+    | `{message.url}`           | Link to that message.                                                 |
+    | `{message.id}`            | That message's id.                                                    |
+    | `{action}`                | The punishment the rule ran, like Ban (also `{punishment}`). Empty without a **Moderate** action. |
+    | `{action.past}`           | That punishment in past tense, like banned.                           |
+    | `{case.number}`           | The case number. Empty if no case was opened.                         |
+    | `{case.id}`               | The case id.                                                          |
+    | `{reason}`                | The reason on that case.                                              |
+    | `{duration}`              | How long the punishment lasts, like 1d.                               |
+    | `{notes}`                 | Staff notes on that case.                                             |
+    | `{appeal.status}`         | Yes or no, if that case can be appealed.                              |
+    | `{report.reason}`         | The report reason. Empty if the rule doesn't report.                  |
+    | `{roles.added}`           | Roles the rule added, also `.mention` and `.id`.                      |
+    | `{roles.removed}`         | Roles the rule removed, also `.mention` and `.id`.                    |
+    | `{roles.toggled}`         | Roles the rule toggled, also `.mention`.                              |
+    | `{roles.set}`             | Roles the rule set, also `.mention`.                                  |
+
+    The user, server and channel variables and the moderation icons work here too. On Channel Spam, the user variables can list everyone who was caught.
+  </Accordion>
+
+  <Accordion title="Verify">
+    | Variable                | What it does                                 |
+    | ----------------------- | -------------------------------------------- |
+    | `{verify.type}`         | Challenge type label.                        |
+    | `{verify.time.limit}`   | Configured attempt time limit.               |
+    | `{verify.tries}`        | Max tries configured.                        |
+    | `{verify.tries.left}`   | Tries left on this attempt.                  |
+    | `{verify.attempt}`      | Current try number.                          |
+    | `{verify.outcome}`      | Pass or Fail on a staff approve DM.          |
+    | `{verify.how}`          | Short reason for the outcome.                |
+    | `{verify.staff}`        | Staff mention on staff approve.              |
+    | `{verify.staff.name}`   | Staff username on staff approve.             |
+    | `{user.created.at}`     | Account created as a Discord date timestamp. |
+    | `{user.joined}`         | Joined server as a Discord date timestamp.   |
+    | `{roles}`               | Member role mentions on staff review copy.   |
+    | `{review.role}`         | Configured review role mention.              |
+    | `{review.role.mention}` | Same as `{review.role}`.                     |
+  </Accordion>
+
+  <Accordion title="Moderation">
+    | Variable                 | What it does                                                |
+    | ------------------------ | ----------------------------------------------------------- |
+    | `{action.past}`          | Past tense action word (banned, muted, warned).             |
+    | `{action}`               | Vote action name (ban, kick, mute).                         |
+    | `{username}`             | Target username for punish and vote messages.               |
+    | `{user.id}`              | Target user id for vote messages.                           |
+    | `{actor.mention}`        | Mention of the moderator.                                   |
+    | `{actor.name}`           | Moderator username.                                         |
+    | `{actor.id}`             | Moderator user id.                                          |
+    | `{case.number}`          | Case number for this punishment.                            |
+    | `{zone.number}`          | Quarantine zone number, counting up from 1. Only in the zone thread name and message. |
+    | `{zone.thread.id}`       | Quarantine zone thread id.                                  |
+    | `{appeal.link}`          | Link to your server's appeal page.                          |
+    | `{appeal.status}`        | Yes or no, if that case can be appealed.                    |
+    | `{zone.thread.name}`     | Quarantine zone thread name.                                |
+    | `{zone.thread.link}`     | Link to the quarantine zone thread.                         |
+    | `{case.created.at}`      | When the case was created.                                  |
+    | `{reason}`               | Punishment reason (or no reason).                           |
+    | `{notes}`                | Case notes. Add `.orempty` to hide the line when empty.     |
+    | `{proof}`                | Proof summary. Add `.orempty` to hide the line when empty.  |
+    | `{errors}`               | What failed, like a DM that didn't send, or No errors.      |
+    | `{duration}`             | Human duration string.                                      |
+    | `{duration.clause}`      | Short punish length on a vote, like `1d`.                   |
+    | `{vote.duration}`        | When the vote ends, as a relative timestamp.                |
+    | `{until}`                | Absolute end time for timed punishments.                    |
+    | `{expires}`              | Case footer with the case number and when it was created.   |
+    | `{warn.count}`           | Live warn count for the target.                             |
+    | `{warn.ordinal}`         | Ordinal for this warn (1st, 2nd).                           |
+    | `{ban.count}`            | Ban case count for the target.                              |
+    | `{ban.ordinal}`          | Ordinal for this ban.                                       |
+    | `{kick.count}`           | Kick case count for the target.                             |
+    | `{kick.ordinal}`         | Ordinal for this kick.                                      |
+    | `{mute.count}`           | Mute case count for the target.                             |
+    | `{mute.ordinal}`         | Ordinal for this mute.                                      |
+    | `{timeout.count}`        | Timeout case count for the target.                          |
+    | `{timeout.ordinal}`      | Ordinal for this timeout.                                   |
+    | `{quarantine.count}`     | Quarantine case count for the target.                       |
+    | `{quarantine.ordinal}`   | Ordinal for this quarantine.                                |
+    | `{offense.count}`        | Total punish case count for the target.                     |
+    | `{offense.ordinal}`      | Ordinal across all offenses.                                |
+    | `{starter}`              | Who started a community vote.                               |
+    | `{starter.id}`           | Vote starter user id.                                       |
+    | `{server.name}`          | Server name in vote messages.                               |
+    | `{outcome}`              | Vote result label.                                          |
+    | `{yes}`                  | Yes vote count.                                             |
+    | `{no}`                   | No vote count.                                              |
+    | `{result}`               | Vote result summary line.                                   |
+    | `{mod.ban}`              | Ban icon.                                                   |
+    | `{mod.unban}`            | Unban icon.                                                 |
+    | `{mod.softban}`          | Softban icon.                                               |
+    | `{mod.hardban}`          | Hardban icon.                                               |
+    | `{mod.massban}`          | Massban icon.                                               |
+    | `{mod.timeban}`          | Timeban icon.                                               |
+    | `{mod.kick}`             | Kick icon.                                                  |
+    | `{mod.masskick}`         | Masskick icon.                                              |
+    | `{mod.timekick}`         | Timekick icon.                                              |
+    | `{mod.mute}`             | Mute icon.                                                  |
+    | `{mod.unmute}`           | Unmute icon.                                                |
+    | `{mod.massmute}`         | Massmute icon.                                              |
+    | `{mod.timemute}`         | Timemute icon.                                              |
+    | `{mod.reactionmute}`     | Reaction mute icon.                                         |
+    | `{mod.unreactionmute}`   | Reaction unmute icon.                                       |
+    | `{mod.massreactionmute}` | Mass reaction mute icon.                                    |
+    | `{mod.timereactionmute}` | Time reaction mute icon.                                    |
+    | `{mod.imagemute}`        | Image mute icon.                                            |
+    | `{mod.unimagemute}`      | Image unmute icon.                                          |
+    | `{mod.massimagemute}`    | Mass image mute icon.                                       |
+    | `{mod.timeimagemute}`    | Time image mute icon.                                       |
+    | `{mod.voicemute}`        | Voice mute icon.                                            |
+    | `{mod.unvoicemute}`      | Voice unmute icon.                                          |
+    | `{mod.massvoicemute}`    | Mass voice mute icon.                                       |
+    | `{mod.timevoicemute}`    | Time voice mute icon.                                       |
+    | `{mod.timeout}`          | Timeout icon.                                               |
+    | `{mod.untimeout}`        | Untimeout icon.                                             |
+    | `{mod.warn}`             | Warn icon.                                                  |
+    | `{mod.unwarn}`           | Unwarn icon.                                                |
+    | `{mod.masswarn}`         | Masswarn icon.                                              |
+    | `{mod.timewarn}`         | Timewarn icon.                                              |
+    | `{mod.clearwarns}`       | Clearwarns icon.                                            |
+    | `{mod.quarantine}`       | Quarantine icon.                                            |
+    | `{mod.unquarantine}`     | Unquarantine icon.                                          |
+    | `{mod.massquarantine}`   | Massquarantine icon.                                        |
+    | `{mod.timequarantine}`   | Timequarantine icon.                                        |
+    | `{mod.case}`             | Case icon.                                                  |
+    | `{mod.cases}`            | Cases list icon.                                            |
+    | `{mod.case.edit}`        | Case edit icon.                                             |
+    | `{mod.case.close}`       | Case close icon.                                            |
+    | `{mod.case.closed}`      | Case closed icon.                                           |
+    | `{mod.case.delete}`      | Case delete icon.                                           |
+    | `{mod.case.note}`        | Case note icon.                                             |
+    | `{mod.mod.note}`         | Mod note icon.                                              |
+    | `{mod.clearcases}`       | Clearcases icon.                                            |
+    | `{mod.proof}`            | Proof icon.                                                 |
+    | `{mod.transcript}`       | Transcript icon.                                            |
+    | `{mod.notify.bell}`      | Notify bell icon.                                           |
+    | `{mod.silent.bell}`      | Silent bell icon.                                           |
+    | `{mod.delete.messages}`  | Delete messages icon.                                       |
+    | `{mod.escalate}`         | Escalate icon.                                              |
+    | `{mod.join.window}`      | Join window icon.                                           |
+    | `{mod.purge}`            | Purge icon.                                                 |
+  </Accordion>
+
+  <Accordion title="Appeals">
+    | Variable                    | What it does                                                 |
+    | --------------------------- | ------------------------------------------------------------ |
+    | `{user.mention}`            | Mention of the person who appealed.                          |
+    | `{user.name}`               | Their username.                                              |
+    | `{user.display}`            | Their display name.                                          |
+    | `{user.id}`                 | Their user id.                                               |
+    | `{user.avatar}`             | Their avatar url.                                            |
+    | `{guild.name}`              | Server name (also `{server.name}`).                          |
+    | `{guild.id}`                | Server id.                                                   |
+    | `{guild.icon}`              | Server icon url.                                             |
+    | `{punishment}`              | The punishment they're appealing, like Ban.                  |
+    | `{duration}`                | When the punishment ends, as a relative time.                |
+    | `{appeal.form}`             | The form they filled out, like Ban.                          |
+    | `{appeal.answers}`          | Their answers.                                               |
+    | `{appeal.reason}`           | The reason staff gave when they accepted or denied it.       |
+    | `{appeal.invite}`           | The invite sent when an appeal is accepted.                  |
+    | `{appeal.id}`               | The appeal id.                                               |
+    | `{appeal.status}`           | Open, accepted or denied.                                    |
+    | `{appeal.link}`             | Link to your server's appeal page.                           |
+    | `{appeal.created}`          | When they appealed, as a Discord date and time.              |
+    | `{appeal.created.relative}` | When they appealed, as a relative time.                      |
+    | `{moderator.mention}`       | Staff member who gave the punishment.                        |
+    | `{moderator.name}`          | Their username (also `{moderator.display}`).                 |
+    | `{moderator.id}`            | Their user id.                                               |
+    | `{case.number}`             | The case number.                                             |
+    | `{case.reason}`             | The reason on the case.                                      |
+    | `{case.action}`             | The action on the case.                                      |
+    | `{case.moderator}`          | Staff member on the case.                                    |
+    | `{case.info}`               | Case number, length, action and reason on one line, like `#42, Ban, Spam`. |
+    | `{case.created.relative}`   | When the case was made, as a relative time.                  |
+    | `{decider.mention}`         | Staff member who accepted or denied the appeal.              |
+    | `{decider.name}`            | Their username.                                              |
+    | `{decider.id}`              | Their user id.                                               |
+  </Accordion>
+
+  <Accordion title="Levels">
+    | Variable                  | What it does                                       |
+    | ------------------------- | -------------------------------------------------- |
+    | `{level}`                 | New level after this level up.                     |
+    | `{old.level}`             | Level before this level up.                        |
+    | `{next.level}`            | Next level after the new one.                      |
+    | `{xp}`                    | Total XP.                                          |
+    | `{xp.needed}`             | XP required to finish the current level band.      |
+    | `{xp.to.next}`            | XP still needed to reach the next level.           |
+    | `{progress}`              | Percent through the current level (0 to 100).      |
+    | `{level.image}`           | XP progress bar image.                             |
+    | `{xp.progress}`           | XP in this level over XP needed (like 120/500).    |
+    | `{rank}`                  | Leaderboard rank like #3, or Unranked.             |
+    | `{level.up.count}`        | How many levels crossed in this award.             |
+    | `{messages}`              | XP-earning messages counted for this member.       |
+    | `{voice}`                 | Time spent in voice that counted toward XP.        |
+    | `{roles.added}`           | Reward roles added on this level up.               |
+    | `{roles.added.name}`      | Reward role names added on this level up.          |
+    | `{roles.added.mention}`   | Reward role mentions added on this level up.       |
+    | `{roles.added.id}`        | Reward role ids added on this level up.            |
+    | `{roles.removed}`         | Reward roles removed when replace mode swaps them. |
+    | `{roles.removed.name}`    | Removed reward role names.                         |
+    | `{roles.removed.mention}` | Removed reward role mentions.                      |
+    | `{roles.removed.id}`      | Removed reward role ids.                           |
+  </Accordion>
+
+  <Accordion title="Slowmode">
+    | Variable              | What it does                                                   |
+    | --------------------- | -------------------------------------------------------------- |
+    | `{slowmode.line}`     | Default notice, like `Slowmode is 3s, stage 1, 8 people in 15s.` |
+    | `{slowmode.stage}`    | Current stage number, 0 when chat is at rest.                  |
+    | `{slowmode.seconds}`  | Slowmode seconds for this stage.                               |
+    | `{slowmode.people}`   | Unique people in the window.                                   |
+    | `{slowmode.window}`   | How many seconds the people window covers.                     |
+    | `{slowmode.gap}`      | Seconds to wait before rising another stage.                   |
+    | `{slowmode.channel}`  | Channel mention.                                               |
+    | `{slowmode.previous}` | Slowmode seconds before this change.                           |
+  </Accordion>
+
+  <Accordion title="Report">
+    | Variable                      | What it does                                                              |
+    | ----------------------------- | ------------------------------------------------------------------------- |
+    | `{action}`                    | The punishment, like Ban or Mute. It can also say Ignored, Expired or No action taken. |
+    | `{close_reason}`              | Reason staff wrote, or the ignore reason on an ignore.                    |
+    | `{duration}`                  | How long it lasts, permanent when a ban or mute has no end.               |
+    | `{case.number}`               | Case number when a punishment was taken.                                  |
+    | `{closed_by.mention}`         | Staff member who closed the card, or the system when it closed by itself. |
+    | `{closed_by.name}`            | Their username.                                                           |
+    | `{closed_by.id}`              | Their user id.                                                            |
+    | `{closed_by.avatar}`          | Their avatar url.                                                         |
+    | `{moderator.name}`            | Staff member who closed the report.                                       |
+    | `{moderator.display}`         | Staff display name.                                                       |
+    | `{moderator.mention}`         | Staff mention.                                                            |
+    | `{moderator.id}`              | Staff user id.                                                            |
+    | `{moderator.avatar}`          | Staff avatar url.                                                         |
+    | `{editor.mention}`            | Staff member editing the card.                                            |
+    | `{editor.name}`               | Editor username.                                                          |
+    | `{editor.display}`            | Editor display name.                                                      |
+    | `{editor.id}`                 | Editor user id.                                                           |
+    | `{user.mention}`              | Mention of the reported person.                                           |
+    | `{user.name}`                 | Their username.                                                           |
+    | `{user.display}`              | Their display name.                                                       |
+    | `{user.id}`                   | Their user id.                                                            |
+    | `{user.avatar}`               | Their avatar url.                                                         |
+    | `{user.created.relative}`     | When their account was made, as a relative time.                          |
+    | `{user.joined.relative}`      | When they joined the server, as a relative time.                          |
+    | `{reporter.reason}`           | Reason the reporter picked.                                               |
+    | `{reporter.mention}`          | Mention of the reporter.                                                  |
+    | `{reporter.name}`             | Reporter username.                                                        |
+    | `{reporter.display}`          | Reporter display name.                                                    |
+    | `{reporter.id}`               | Reporter user id.                                                         |
+    | `{reporter.avatar}`           | Reporter avatar url.                                                      |
+    | `{reporter.created.relative}` | When the reporter's account was made, as a relative time.                 |
+    | `{reporter.joined.relative}`  | When the reporter joined the server, as a relative time.                  |
+    | `{reporters}`                 | Everyone who reported this person.                                        |
+    | `{reporter.count}`            | How many different people reported them.                                  |
+    | `{reporter.extra}`            | A line saying how many others also reported them.                         |
+    | `{report.total}`              | How many reports this person has.                                         |
+    | `{report.flagged}`            | AutoMod trigger words, empty when a person reported it.                   |
+    | `{case.total}`                | How many cases the reported person has.                                   |
+    | `{case.latest.number}`        | Number of their latest case.                                              |
+    | `{case.latest.action}`        | Action of their latest case.                                              |
+    | `{case.latest.timestamp}`     | When their latest case was made.                                          |
+    | `{case.latest.reason}`        | Reason of their latest case.                                              |
+    | `{case.latest.moderator}`     | Staff mention on their latest case.                                       |
+    | `{ping.roles}`                | Roles pinged on a new report.                                             |
+    | `{message.1.content}`         | Text of the first reported message, up to `{message.5.content}`.          |
+    | `{message.1.url}`             | Link to the first reported message, up to `{message.5.url}`.              |
+    | `{guild.name}`                | Server name.                                                              |
+    | `{attachments}`               | The report's images and files, on the card.                               |
+    | `{image:url}`                 | Full width image on the card.                                             |
+    | `{thumbnail:url:0}`           | Small image on the right of a card text block, `0` is the first one.      |
+    | `{color:#57f287}`             | Accent color for the card.                                                |
+    | `{separator}`                 | Thin v2 divider.                                                          |
+    | `{separator.large}`           | Big v2 gap with a line.                                                   |
+    | `{new.container}`             | Starts another v2 container.                                              |
+  </Accordion>
+</AccordionGroup>

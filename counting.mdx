@@ -1,0 +1,71 @@
+---
+title: "Counting"
+description: "Count up together in a channel"
+"og:image": "https://media.kuyo.bot/docs-modules.png"
+icon: "hash"
+hideFooterPagination: true
+---
+You can set up Counting in the `/counting menu` by clicking **Set Up**. You need **Manage Server** to open the menu. By default you can have up to 2 counting channels. Each channel keeps its own count, but the settings are the same for all of them. Learn more about limits **[here](/limits)**.
+
+<Info>
+  Removing a channel deletes that channel's count.
+</Info>
+
+## Counting rules
+
+People count up from 1. If **Multi Count** is off, the same person cannot count twice in a row. If they try, it counts as a fail. \
+A wrong number resets that channel to 0, unless the person has a save or **Infinite** is on. Editing or deleting a counted message does not reset it.
+
+<Frame>
+  <img src="/images/count-delete.png" alt="" className="mx-auto" />
+</Frame>
+
+## Modes
+
+### Math Mode
+
+By default Math Mode is on, so messages like 2+3 count if they equal the next number. With it off, 2+3 is a wrong number.
+
+### No Text Mode
+
+If this is enabled, every message is treated as a count, so anything that is not a valid number fails.
+
+### Multi Count
+
+This lets the same person count twice in a row. It is disabled by default.
+
+### Saves
+
+Each person gets this many saves, up to 100. When they miss, a save keeps the count where it is. Saves are shared across all your counting channels. With **This run only** on, each channel has its own saves, and everyone gets them back when the count goes back to 0. If you change the number, everyone's saves reset to the new one. Set it to 0 to turn saves off.
+
+### Infinite
+
+The count never goes back to 0. A wrong number only gets the fail emoji. Turn on **Delete failed messages** to remove wrong numbers instead. Kuyo needs **Manage Messages** for that.
+
+<Info>
+  While **Multi Count**, **Saves** or **Infinite** is on, your server doesn't show on the global server leaderboard.
+</Info>
+
+## Fail Role and Ignore Roles
+
+You can set a **Fail Role** from the dropdown. When someone fails and the count resets, this role gets added to them. Under **Loses the role after** you can make it go away after a while, like `1h` or `7d` (30 days at most). With **Reset the timer** on, every new fail starts the timer over.
+
+You can also set **Ignore Roles**. Members with these roles are ignored, they do not count and do not fail.
+
+<Tip>
+  If you put the **Fail Role** under **Ignore Roles** too, one fail can lock someone out of counting.
+</Tip>
+
+## Streak Role
+
+The **Streak Role** is given when someone gets a set number of counts right in a row, for example 10. Other people counting in between doesn't break their row, only their own miss does. Like the Fail Role, you can make it go away again after up to 30 days.
+
+## Other settings
+
+You can require accounts to be up to 90 days old before they can count, with **New Acc Protection**. New accounts get a warning that deletes after 30 seconds. This does not break the count.
+
+**Pin Numbers** pins the message when the count hits one of your numbers, like 1, 5, 10, 20. You can pick up to 50 numbers. Once the channel hits Discord's pin limit, new pins fail until you unpin some.
+
+**Emojis** lets you change the reaction for a right and a wrong count.
+
+`/counting leaderboard server` shows the top counters in your server, `/counting leaderboard global` ranks servers by their best streak, `/counting leaderboard user` ranks people across all servers by their correct counts, and `/counting stats` shows your server's stats. `/counting reset` unlinks every counting channel and clears the server's counting settings and stats. The channels themselves are not deleted.

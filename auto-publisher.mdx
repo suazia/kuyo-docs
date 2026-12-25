@@ -1,0 +1,30 @@
+---
+title: "Auto Publisher"
+description: "Automatically publish messages in an announcement channel"
+"og:image": "https://media.kuyo.bot/docs-modules.png"
+icon: "megaphone"
+hideFooterPagination: true
+---
+Open the `/autopublish menu` and **Add** the channels you want Kuyo to watch. You need **Manage Messages** and **Manage Channels** to use it, and you can watch up to 5 announcement channels. New messages in those channels get published automatically. Voice messages, polls, forwards and Components V2 are skipped.
+
+<Info>
+  You can only publish 10 messages per channel every hour. Kuyo will queue auto publishes for later if a channel hits that limit.
+</Info>
+
+## Settings
+
+Click the edit button next to a channel, or use `/autopublish edit`. You can set a **Delay** there if you want Kuyo to hold a post for a set time. Pick **30s**, **1m** or **5m**, or use **Custom** for another time. **Remove** turns the delay off.
+
+If you want to control which messages get published, open **Filters** in the same menu. **Allow** means only matching messages are published. **Ignore** skips matching messages. You can filter by words, users, roles, bots, webhooks, media and links. Words only match whole words. **Reset** in the channel's menu clears its filters.
+
+Messages from bots are not published unless you add bots under **Allow**. Webhook messages are published by default.
+
+To publish messages that were already sent, use `/autopublish publish`. Pick the announcement channel and how many recent messages, up to 50. Turn on `ignore_filters` to publish them even if your filters would skip them. Discord only lets a channel publish 10 messages an hour, and these count toward that too.
+
+`/autopublish reset` removes every Auto Publisher setting and clears the queue.
+
+**Queue** shows the posts that are waiting to be published, and you can clear it from there.
+
+## Logs
+
+It is recommended to set logs so staff can see when something publishes or fails.

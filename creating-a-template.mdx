@@ -1,0 +1,140 @@
+---
+title: "Creating a Template"
+description: "Create your own templates with the template editor"
+"og:image": "https://media.kuyo.bot/docs-messages.png"
+hideFooterPagination: true
+---
+<Info>
+  You need **Manage Messages** to use the full `/template menu`. Without it, you only see your User Templates.
+</Info>
+
+## Your First Template
+
+<Steps>
+  <Step title="Open the Dashboard" titleSize="h3">
+    Use the `/template menu` to open up the in-app dashboard.
+  </Step>
+
+  <Step title="Select a Collection" titleSize="h3">
+    User Templates are yours across servers.\
+    Server Templates belong to the server and anyone with permissions can send them.
+
+    <Info>
+      **Button** and **Dropdown roles** can only be added to **Server Templates**.
+    </Info>
+
+    <Warning>
+      You need to own a template or have the **Administrator** permission to edit or remove someone else's template.
+    </Warning>
+  </Step>
+
+  <Step title="Create a Template" titleSize="h3">
+    Create a template by clicking on the create button. Select which type of template you want to create.
+
+    **Plain Text**: As the name suggests, simple plain text. Still Components V2 so you can add Buttons and Dropdowns freely (_at the cost of links not embedding_).\
+    **V2**: Components V2, this is what the bot's responses are. What makes it unique is that you can place buttons, images, and separators freely.\
+    **Embeds**: Simple embeds, limiting but this is what most bots use.
+
+    A server can have up to 100 Server Templates, and you can have up to 75 User Templates. Learn more about limits **[here](/limits)**.
+  </Step>
+</Steps>
+
+<Tip>
+  A deleted template stays in the recycle bin for 7 days. You can bring it back with `/template restore`.
+</Tip>
+
+## Template Editor
+
+The pictures will use Components V2 as an example, the embed editor looks slightly different.
+
+**Pingable**, **Duplicate**, **Export**, **Finish** and **Delete** are in the **...** menu next to **Buttons**.
+
+<Steps>
+  <Step title="Adding a Container" titleSize="h3">
+    Click on the **Container** button, then **Add Container**. On a Plain Text template these are called **Content** and **Add Content**. A modal will open where you can edit the content shown outside of the container, the inside and the container color. You can find a list of available variables by doing `/resources variables`.
+  </Step>
+
+  <Step title="Text Input Mode" titleSize="h3">
+    Text input mode is useful when you're working with a lot of mentions like channels, roles, emojis, etc.\
+    Instead of having to copy-paste the markdown, you can simply send the message and Kuyo will convert it to markdown for you.
+
+    Click **Container**, open the **...** menu and pick **Text Input Mode**, then select a container number or **Add Container**. The next message you send in that channel replaces the text inside the container. The text outside it, the thumbnails and the color stay the same. Text Input Mode turns off after that message, or after 15 minutes if you send nothing.
+
+    <Frame>
+      <img src="/images/text-input-mode.png" alt="" className="mx-auto" />
+    </Frame>
+  </Step>
+
+  <Step title="Adding Images" titleSize="h3">
+    On V2 templates, click **Container**, open the **...** menu and pick **Manage Images** to add or remove an image link, up to 15 images. Added images will turn into a variable like \{image1}, \{image2}, etc. that you can freely use inside the container.
+
+    <Frame>
+      <img src="/images/manage-images.png" alt="" className="mx-auto" />
+    </Frame>
+
+    Each \{image} variable is placed below the other. If you have multiple images and you want them to be next to each other, use the gallery variable like so: \{gallery: \{image1}, \{image2}}. A gallery shows up to 4 images, anything more than that starts another gallery below it.
+  </Step>
+
+  <Step title="Adding Thumbnails" titleSize="h3">
+    A thumbnail is a small picture on the right side of your text. On V2 templates, click **Container**, open the **...** menu, pick **Thumbnails** and then **Add Thumbnail**. Then fill in:
+
+    **Image Link**: The picture's link, or a variable like \{user.avatar} or \{server.icon}.\
+    **Where**: Which text it goes next to. If separators, images or collapsibles split up your container, each part counts as its own text. The text above the container can have one too.\
+    **Size**: Large, Medium or Small. Large and Medium shrink on phones, unless you pick the fixed version.\
+    **Alt Text**: A short description of the picture for people who use screen readers. You can leave it empty.\
+    **Spoiler**: Blurs the picture until someone clicks it.
+
+    Each text can have one thumbnail, and a container can have up to 10. If a button sits next to the same text, the button shows instead of the thumbnail.
+
+    To change or remove a thumbnail, pick it from the list on the Thumbnails screen. Delete the link to remove it.
+
+    Discord limits how much one message can hold. If a new thumbnail would go over that limit, Kuyo won't add it. The Thumbnails screen shows how much of the limit you've used.
+
+    <Frame caption="The thumbnail is on text 1 here, so it sits above the separator and leaves empty space below.">
+  <img src="/images/text-line-1.png" alt="" className="mx-auto" />
+</Frame>
+
+    <Frame caption="The thumbnail is on text 2 here, so it sits below the separator.">
+  <img src="/images/text-line-2.png" alt="" className="mx-auto" />
+</Frame>
+  </Step>
+
+  <Step title="Collapsibles" titleSize="h3">
+    A collapsible is a title with text hidden under it. People click the title to show the text. This is good for long rules or an FAQ, so they don't take up the whole channel.
+
+    To add one, click **Container**, open the **...** menu and pick **Add Collapsible**. Then fill in:
+
+    **Title**: What people click on.\
+    **Description**: A small line under the title. You can leave it empty.\
+    **Text Inside**: The text people see after they click the title.\
+    **Start Open**: Tick it if the text should already show before anyone clicks.
+
+    If your template has more than one container, you also pick which one it goes in. It gets added at the bottom of that container. If you add a few in a row, they show up together as one list.
+
+    You can also write one yourself in the container text. Put the title first, then `|` and the description, then the hidden text, and end it with `{/collapse}`:
+
+    `{collapse: Rules | Read before posting}`\
+    `Be nice to each other.`\
+    `{/collapse}`
+
+    The `|` and the description can be left out. Write `{collapse.open: Rules}` instead if it should start open. Variables and images work inside, like `{user.name}` or `{image1}`.
+
+    <Info>
+      Collapsibles only work on V2 templates. A title can be up to 100 characters, and one list holds up to 10 collapsibles.
+    </Info>
+  </Step>
+
+  <Step title="Buttons" titleSize="h3">
+    Buttons can have multiple actions. For example, you could make a button toggle a role and send a DM to the user that clicked on it.
+
+    To add a button with an action, select **Buttons**, **Buttons** again, **Add**, **Action Button**, fill out the form and click **Submit**. Here you can add one or more actions: **Add Role**, **Remove Role**, **Toggle Role**, **Set Roles**, **Send Message**, **None** or **Disabled**. Only Administrators can add a **Set Roles** action or pick a role that has moderation permissions.
+
+    Once a button has a role action, **Feedback** lets you pick what the member sees. **Success Message** is shown after their roles change, and **Missing Roles** is shown when they don't have a required role. For each one you can choose **Send Default**, **Use Custom Template** or **Do None** if you want it to be silent. Once you're done don't forget to click **Finish and Save**.
+
+    You can also put a button in a **...** menu instead of showing it on its own. When you add a link or action button, pick **In ... Menu** as its place. The **...** sits at the end of that button row and holds up to 8 buttons, and each one needs a label. To group them, click **Menu Text** on the Buttons screen and give a button a header and a short description. Buttons with the same header show up together. This works on V2 and Plain Text templates, but not on Embeds.
+  </Step>
+
+  <Step title="Pingable Control" titleSize="h3">
+    You can control which mentions actually ping a user. Open the **...** menu and pick **Pingable**. It shows if pings are on or off. Then pick the mentions that should ping from the dropdown (variables too), or click **Enable All**. **@everyone** and **@here** never ping, even when enabled. On Embeds templates you can only turn pings on or off for the whole template. Note that previews never ping. It will only ping if you send the template or use it in another feature (for example Welcome).
+  </Step>
+</Steps>

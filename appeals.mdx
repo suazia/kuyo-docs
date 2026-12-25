@@ -1,0 +1,93 @@
+---
+title: "Appeals"
+description: "Let punished members appeal from a web page"
+"og:image": "https://media.kuyo.bot/docs-moderation.png"
+icon: "scale"
+hideFooterPagination: true
+---
+You can set up appeals in the `/appeal menu`, which needs **Manage Server**. Punished members fill out a form on your server's appeal page, and your staff accept or deny it in Discord. You can find the link to your appeal page at the top of the menu.
+
+<Frame>
+  <img src="/images/appeal-menu.png" alt="" className="mx-auto" />
+</Frame>
+
+## Setup
+
+<Steps>
+  <Step title="Pick a channel and role" titleSize="h3">
+    In **Settings** > **General**, set the **Appeal Channel** where appeals get posted and the **Reviewer Role** that can accept or deny them. The appeal channel can be a text, announcement or forum channel.
+  </Step>
+
+  <Step title="Make a form" titleSize="h3">
+    Click **Forms** > **Add Form** and pick the punishments it's for, like Ban or Timeout. One form can cover several punishments, but each punishment can only be in one form. Then add your questions.
+
+    Forms work for Ban, Warn, Mute, Reaction Mute, Image Mute, Voice Mute, Timeout and Quarantine. Kicks can't be appealed. A form can have up to 5 questions. Questions can be Short Text, Paragraph Text, Dropdown, Radio Group, Checkbox Group, Checkbox or File Upload. A Text Display adds text that isn't a question, and it takes one of the 5 spots.
+  </Step>
+
+  <Step title="Publish" titleSize="h3">
+    Turn the form on and click **Publish**. When you change a form later, publish it again so the page updates.
+  </Step>
+</Steps>
+
+<Tip>
+  Add `{appeal.link}` to your punishment DMs in [**moderation settings**](/settings) so people know where to appeal.
+</Tip>
+
+## Appeal page
+
+The member opens your appeal page, logs in with Discord and picks the punishment they want to appeal. They can only appeal punishments they actually have. Banned members can still open the page, since it's a website and not part of your server.
+
+With a File Upload question they can add up to 10 files (you pick the max), up to 10 MB each. This is useful for screenshots as proof.
+
+After they send it, the page shows their **Appeal Status**: Waiting, Under Review, Accepted or Denied. Waiting means Kuyo hasn't posted it in your appeal channel yet, and Under Review means it's there for staff to decide. If staff gave a reason or shortened the punishment, they see that too. While an appeal for a punishment is still waiting, they can't send another one for it.
+
+Kuyo also DMs them when the appeal is received, accepted and denied. If their DMs are closed the appeal still goes through, they just don't get the DM. You can change these messages under **Customize** > **Messages**, along with the staff card Kuyo posts for each appeal and the **Undo Confirm** message.
+
+## Reviewing appeals
+
+Only the server owner and the **Reviewer Role** can accept or deny appeals. To lift or shorten a punishment that's still active, they also need the permission for that punishment, like Ban Members for a ban. Each appeal gets posted in your Appeal Channel with Accept, Deny, Case and Undo buttons. You can rename and restyle these buttons, or turn Undo off, under **Customize** > **Buttons**.
+
+You can also go through appeals with `/appeal submissions`, which needs **Manage Server**. It has tabs for open, accepted and denied appeals, and **Jump To** finds one by username, user ID or case number.
+
+When you accept, Kuyo lifts the punishment, for example it unbans them. For a punishment with a duration, like a timeout, you can enter a shorter time instead. If the case is already closed, there is nothing left to shorten, so accepting just closes the appeal.
+
+**Undo** puts the appeal back to waiting so you can decide again, and reopens the case if accepting closed it. It doesn't give the punishment back.
+
+## Settings
+
+All of these are in **Settings** in the `/appeal menu`. **Limits** and **Predefined Reasons** are in the **...** menu there.
+
+### General
+
+| Setting                 | What it does                                                                                                  |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Thread Name             | The name of the thread Kuyo opens for each appeal.                                                            |
+| Create Invite on Accept | Adds a one-use invite to the accepted DM if they aren't in the server anymore. Not for shortened punishments, or when the case was already closed. |
+| Create Thread on Appeal | Opens a thread for each appeal. Needed if your appeal channel is a forum.                                     |
+| Close Case on Accept    | Also closes the moderation case when you accept. On by default.                                               |
+| Show Predefined Reasons | Lets staff pick a saved reason when they accept or deny. On by default.                                       |
+| Log Channel             | Optional channel for a short log of every decision.                                                           |
+
+### Limits
+
+| Setting            | What it does                                                                          |
+| ------------------ | ------------------------------------------------------------------------------------- |
+| Wait Before Appeal | How long after the punishment they have to wait before they can appeal, like `1d`.    |
+| Appeal Deadline    | How long after the punishment they can still appeal, like `30d`. It has to be longer than the wait. |
+| Appeals Per Case   | How many times one case can be appealed, up to 25. Empty means no limit.              |
+| Total Appeals      | How many appeals one person can send in a time window. By default 1 every 30 minutes. |
+| After Denial       | How long they have to wait to appeal again after a denial, like `7d`, or `permanent`. |
+
+### Punishments
+
+Pick a punishment to set a **Default Duration**. Ban, Warn and Mute have their own buttons, and the others are in the **...** menu. It gets filled into **New Duration** when you click Accept, so you don't have to type it every time. For example, set Ban to `7d` and every accepted ban appeal starts as "shorten to 7 days". Leave the duration empty to fully remove the punishment. Staff always have to give a reason when they accept or deny, either typed or picked from your **Predefined Reasons**.
+
+### Predefined Reasons
+
+Save up to 25 reasons with a short name and full text, like "Second chance". Staff can pick one when they accept or deny instead of typing it.
+
+### Description
+
+The text at the top of your appeal page. By default it shows your server description, and you can use `{guild.name}`, `{server.name}`, `{guild.id}` and `{guild.description}`.
+
+To stop someone from appealing at all, use `/appeal blacklist` with **Add**. You can block them from one form or all of them. **Remove** unblocks them and **List** shows everyone who is blocked.

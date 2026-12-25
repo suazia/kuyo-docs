@@ -1,0 +1,58 @@
+---
+title: "Moderation Setup"
+description: "Set up mute and quarantine"
+"og:image": "https://media.kuyo.bot/docs-moderation.png"
+sidebarTitle: "Setup"
+icon: "hammer"
+hideFooterPagination: true
+---
+## Setting up Mute
+
+| Command       | What it does                                                                                |
+| ------------- | ------------------------------------------------------------------------------------------- |
+| Mute          | Revoke a user's permission to send messages, make threads, add reactions and speak          |
+| Voice Mute    | Revoke a user's permission to speak, stream, use the soundboard and send voice messages     |
+| Image Mute    | Revoke a user's permission to attach files, embed links and to use external emojis/stickers |
+| Reaction Mute | Revoke a user's permission to add reactions                                                 |
+
+To easily set up all of the mutes, run the `/setup mute` command and click **Settings**. You need **Manage Server** for this.
+
+<Frame>
+  <img src="/images/Screenshot-2026-12-22-at-9.58.04-AM.png" title="Screenshot 2026 12 22 At 9 58 04 AM" className="mx-auto" />
+</Frame>
+
+Here you can select whether you want mute to use Discord's timeout feature (the default) or a **Mute role**. If you pick a mute role, you can select an existing role or leave it empty and Kuyo creates one for you. With **Timeout**, a muted role is optional and Kuyo won't create one. Under **Also Set Up** you can check voice, image and reaction mute too.
+
+Checking **Future Channels** will add any of the setup roles to new channels that get created. It only works if mute uses a role, or if you set up one of the other mutes.
+
+Once you submit, click **Start** and Kuyo will update the permissions for each channel. On a first setup, **Start** stays greyed out until you submit the settings.
+
+---
+
+## Setting up Quarantine
+
+Quarantine hides every channel except the quarantine channel and removes their other roles (and restores them on unquarantine). With zones on, each case gets a private thread and that is the only place they can talk. With zones off, they talk in the quarantine channel.
+
+To set up quarantine, run the `/setup quarantine` command and click **Settings**.
+
+<Frame>
+  <img src="/quarantine-settings.png" alt="Quarantine Settings" title="Quarantine Settings" className="mx-auto" />
+</Frame>
+
+Here you can either select from an existing role and channel or leave it empty if you want Kuyo to create one for you. If you already ran the setup command before, or you already set a role/channel through `/settings menu`, Kuyo will preselect those for you.
+
+Once selected, submit and click **Start**. Kuyo will then update the permissions for each channel.
+
+## Quarantine Zones
+
+If enabled, the quarantine channel will be read only and Kuyo will create a new private thread every time someone gets quarantined, similar to tickets.
+
+<Frame>
+  <img src="/images/quarantine-zone.png" alt="" className="mx-auto" />
+</Frame>
+
+Kuyo will always add the punished user to the thread, and the executor too unless it was a bot. Anyone with **Manage Threads** will have access to them as well. You can also pick up to 10 **Staff Roles** in the setup. Kuyo lets them see and talk in the quarantine channel and gives them Manage Threads there, so they can see the zones.
+
+You can customize the quarantine message that gets sent into a new zone, the channel notice in the quarantine channel and the quarantine zone thread name. These are not part of the setup. Go to `/settings menu` > **Moderation** > **Quarantine** and click **Message** or **Thread Name**. **Thread Name** only shows while zones are on.
+
+If **Future Channels** is enabled, Kuyo will automatically add the quarantine role to new channels that get created.

@@ -1,0 +1,88 @@
+---
+title: "Auto Responder"
+description: "Automatically reply to messages that contain a trigger word"
+"og:image": "https://media.kuyo.bot/docs-messages.png"
+icon: "message-square-reply"
+hideFooterPagination: true
+---
+
+You can set up an autoresponder in the `/autoresponder menu`, by clicking **Create**. 
+
+<Frame>
+  ![Autoresponder Menu](/autoresponder-menu.png "Autoresponder Menu")
+</Frame>
+
+Give it a name, one or more triggers, and select a template or just plain text. You can also quick add an autoresponder with `/autoresponder add`, which makes a **Contains** responder with a plain text reply that is on right away.
+
+You need **Manage Channels** and **Manage Messages** to use it. You can have up to 50 autoresponders, with up to 30 triggers each. `/autoresponder edit` opens one to edit, `/autoresponder remove` deletes one, and `/autoresponder top` shows the ones used the most. `/autoresponder reset` deletes all of them and needs **Administrator**.
+
+## Match Type
+
+<Tabs>
+  <Tab title="Contains">
+    The trigger can appear anywhere in the message, and it needs at least 3 characters.\
+    Example: **hello** matches `hello`, `say hello`, and `hello there`.
+  </Tab>
+
+  <Tab title="Wildcard">
+    Wildcard matches a pattern. `*` is any text, `?` is one character.\
+    Example: **welcome \*** matches `welcome here` but not `welcome`. **ok?** matches `oki` and `ok!` but not `ok` or `okay`.
+  </Tab>
+
+  <Tab title="Exact">
+    The whole message has to be exactly the trigger.\
+    Example: **hello** only matches `hello`, not `hello there`.
+  </Tab>
+</Tabs>
+
+**Case Sensitive** is off by default. Two autoresponders can't use the same trigger. Messages from bots and webhooks never trigger one. To check a trigger without sending anything, pick **Test Match** from the **...** menu next to the rule's name and type a sample message.
+
+## Response
+
+Set the reply under **Response** as plain text or a template. If you need help creating a template, visit **[this link](/creating-a-template)**. **Variations** lets you add up to 5 more templates. When a trigger is said, Kuyo picks one at random from your main template and the variations. Variations have to be templates, and they are only used when the main response is a template too.
+
+## Actions
+
+By default Kuyo replies to the trigger message. From Actions you can also delete the trigger, ping the author, DM them, open a thread, change roles, add reactions, or make the reply delete itself after a delay.
+
+Each responder can use up to **3** action points. Turning actions on spends from that budget. Reply is free. Ping is half a point. Everything else in the table below is 1 point (reactions cost 1 per target you turn on).
+
+| Action                | Points |
+| --------------------- | ------ |
+| Reply                 | 0      |
+| Ping Author           | 0.5    |
+| Delete Trigger        | 1      |
+| DM                    | 1      |
+| Role                  | 1      |
+| Open Thread           | 1      |
+| Reactions (bot reply) | 1      |
+| Reactions (trigger)   | 1      |
+| Expiry                | 1      |
+
+## Filters
+
+You can choose from channels, categories, roles, members, links, and attachments. **Ignore** also has **Words**, so messages with those words don't trigger a response.
+
+**Allow**: Only messages that match the filter trigger a response.\
+**Ignore**: Messages that match the filter do not trigger a response.
+
+**And**: Every filter you set has to match. If you allow two channels and a role, the message has to be in one of those channels and from someone with that role.\
+**Or**: Any match is enough. If you allow two channels and a role, the message counts if it's in an allowed channel or from someone with that role.
+
+The same choice applies to **Ignore**. With **And**, a message is only ignored if it matches every ignore filter you set.
+
+## Priority
+
+**Priority** decides which autoresponder runs first when more than one trigger word is in a message. Lower numbers run first, and new autoresponders start at 100. If two have the same priority, the older one runs first.
+
+In **Settings**, **Multi Fire** lets up to 2 autoresponders reply to the same message. With it off, only one does.
+
+## Other settings
+
+**Cooldown** is off by default. Set it in seconds, up to 1 day, if you want the autoresponder to wait before it can trigger again. The cooldown counts for the whole server, so one person triggering it starts it for everyone.
+
+**First Time Only** means each person only gets the reply once.
+
+**Quiet Hours** sets a start and end hour when the autoresponder should not trigger. This uses the UTC timezone.
+
+**Automod Rules** can trigger an autoresponder off a Discord automod rule, instead of or as well as text triggers. Kuyo needs **Manage Server** to see your Discord automod rules, and each rule you pick uses one trigger slot.

@@ -1,0 +1,41 @@
+---
+title: "Adaptive Slowmode"
+description: "Change slowmode based on how many people are talking"
+"og:image": "https://media.kuyo.bot/docs-modules.png"
+icon: "timer"
+hideFooterPagination: true
+---
+You can set up adaptive slowmode in the `/slowmode adaptive` menu, by clicking **Add** and picking up to 5 channels. A subscription doesn't raise this limit. You need **Manage Server**, and Kuyo needs **Manage Channels** permissions.
+
+Each channel has its own settings, so changing one channel doesn't change the others.
+
+Kuyo counts how many different people are talking in a channel. When a lot of people talk at once, slowmode goes up. When chat calms down, it goes back down.
+
+<Frame>
+  <img src="/images/slowmode-menu.png" alt="" className="mx-auto" />
+</Frame>
+
+## Stages
+
+Each stage is a number of people and the slowmode they get. By default, slowmode turns on at 8 people with 3 seconds and goes up by 3 seconds for every 4 more people, up to 15 seconds at 24 people. A stage can be 2 to 50 people and 1 to 15 seconds. The default already has 5 stages, which is the most you can have, so remove one before you click **Add Stage**.
+
+<Frame>
+  <img src="/images/stages.png" alt="" className="mx-auto" />
+</Frame>
+
+## Timing
+
+**People Window**: How far back Kuyo looks to count people. Default is 15 seconds, up to 2 minutes.\
+**Rise Gap**: How long Kuyo waits before slowmode goes up one stage. Default is 30 seconds, up to 10 minutes.\
+**Drop Wait**: How long chat has to stay calmer before slowmode goes down. Default is 45 seconds, up to 10 minutes.\
+**Quiet Slowmode**: The slowmode when chat is calm. Default is 0, so slowmode is off.
+
+Bots never count as people. Under **Ignore** you can add up to 10 users and 10 roles that don't count either. Turn on **Threads** to give new threads in the channel the same slowmode.
+
+## Notice
+
+Kuyo can send a short message in the channel when the slowmode changes. It's off by default. You can turn it on with plain text or a template.
+
+## Changing it by hand
+
+If someone changes a channel's slowmode by hand, Kuyo stops changing it. Using `/slowmode set` or `/slowmode clear` on the channel pauses it the same way. Click **Resume** on the channel to let Kuyo take over again. To pause it for up to 1 day, use `/slowmode snooze`. **Clear Snooze** on the channel ends a snooze early.

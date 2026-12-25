@@ -1,0 +1,161 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "almond",
+  "name": "Kuyo",
+  "description": "Documentation for the Discord bot Kuyo",
+  "colors": {
+    "primary": "#151515",
+    "light": "#f4f4f4",
+    "dark": "#151515"
+  },
+  "fonts": {
+    "family": "Onest"
+  },
+  "icons": {
+    "library": "lucide"
+  },
+  "logo": {
+    "light": "/images/kuyo-icon.png",
+    "dark": "/images/kuyo-icon.png",
+    "href": "/introduction"
+  },
+  "favicon": "/images/kuyo-icon.png",
+  "navbar": {
+    "links": [
+      {
+        "label": "Home",
+        "href": "https://kuyo.bot/"
+      },
+      {
+        "label": "Commands",
+        "href": "https://kuyo.bot/commands"
+      },
+      {
+        "label": "Support",
+        "href": "https://discord.gg/SuBappN9eb"
+      },
+      {
+        "label": "Status",
+        "href": "https://status.kuyo.bot"
+      },
+      {
+        "label": "Add Kuyo",
+        "href": "https://discord.com/oauth2/authorize?client_id=1494592271218114600&permissions=8&scope=bot%20applications.commands"
+      }
+    ]
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Introduction",
+        "pages": [
+          "introduction",
+          "subscription",
+          "limits"
+        ]
+      },
+      {
+        "group": "Moderation",
+        "pages": [
+          "setup",
+          "settings",
+          "punishments",
+          "cases",
+          "predefined-reasons",
+          "escalation",
+          "reports",
+          "appeals",
+          "commands-features",
+          "permissions"
+        ]
+      },
+      {
+        "group": "Automod",
+        "pages": [
+          "automod",
+          "automod-spam",
+          "automod-content",
+          "automod-links",
+          "automod-media",
+          "automod-join-guard",
+          "automod-discord",
+          "verification",
+          "honeypot"
+        ]
+      },
+      {
+        "group": "Messages",
+        "pages": [
+          {
+            "group": "Templates",
+            "pages": [
+              "creating-a-template",
+              "managing-templates",
+              "gallery",
+              "automations"
+            ],
+            "icon": "layout-template"
+          },
+          {
+            "group": "System Messages",
+            "pages": [
+              "welcome-boost",
+              "welcome-cards"
+            ],
+            "icon": "party-popper"
+          },
+          "auto-responder",
+          "sticky-messages",
+          "chat-revive"
+        ]
+      },
+      {
+        "group": "Modules",
+        "pages": [
+          "logging",
+          "levels",
+          "reaction-roles",
+          "autorole",
+          "custom-roles",
+          "panels",
+          "auto-react",
+          "auto-publisher",
+          "social-notifications",
+          "reposter",
+          "counting",
+          "adaptive-slowmode",
+          "text-to-speech"
+        ]
+      },
+      {
+        "group": "Extras",
+        "pages": [
+          "counters",
+          "virus-scan",
+          "todo"
+        ]
+      },
+      {
+        "group": "Other",
+        "pages": [
+          "variables",
+          "common-issues",
+          "faq"
+        ]
+      }
+    ]
+  },
+  "search": {
+    "prompt": "Search"
+  },
+  "background": {
+    "color": {
+      "dark": "#1c1b1c",
+      "light": "#1c1b1c"
+    }
+  },
+  "appearance": {
+    "default": "dark",
+    "strict": true
+  }
+}

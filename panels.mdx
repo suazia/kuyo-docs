@@ -1,0 +1,222 @@
+---
+title: "Panels"
+description: "Set up forms like staff applications, suggestions, anonymous confessions and more"
+"og:image": "https://media.kuyo.bot/docs-modules.png"
+icon: "clipboard-list"
+hideFooterPagination: true
+---
+You can set up panels in the `/panels menu`. A panel is an application form, like a staff application or a partner request. Members click the button on the panel message, answer your questions and staff review the answers in a channel. `/panels menu` needs **Manage Server**. By default a server can have 5 panels and 5 hubs, and each panel can have up to 10 steps. Learn more about limits **[here](/limits)**.
+
+<Frame>
+  <img src="/images/panel-menu.png" alt="" className="mx-auto" />
+</Frame>
+
+## Setup
+
+<Steps>
+  <Step title="Create a panel" titleSize="h3">
+    Click **Create** and give it a name. If another server shared a panel with you, paste its **Share Code** here, or you can duplicate an existing panel.
+  </Step>
+
+  <Step title="Add questions" titleSize="h3">
+    Open the **Builder** and add your questions. You can use text answers, dropdowns, checkboxes, file uploads and member, role or channel pickers.
+  </Step>
+
+  <Step title="Set the channels" titleSize="h3">
+    In **Settings** > **Channels**, set the **Panel channel** where members apply and the **Review channel** where submissions go.
+  </Step>
+
+  <Step title="Pick who reviews" titleSize="h3">
+    In **Settings** > **Roles**, add your staff to **Review Roles**. Only they can accept, deny and manage submissions, even if someone else has **Manage Server**. Until you set a Review Role, nobody can review.
+  </Step>
+
+  <Step title="Send it" titleSize="h3">
+    Use `/panels send` and pick your panel to post it in the panel channel.
+  </Step>
+</Steps>
+
+## Creating a Panel
+
+When you click **Create** you can fill in:
+
+**Panel Name**: The name of the panel, up to 80 characters.\
+**Duplicate From**: Copies a panel from this server, everything except its submissions.\
+**Share Code**: Imports a panel someone shared with you.
+
+To share a panel, click **Export** next to the panel name or use `/panels export`. You get a share code that anyone can import, until you revoke it. Exporting needs Administrator.
+
+<Warning>
+  A share code copies the questions, settings, messages and predefined reasons, but no channels or roles. Set them again after importing. The panel's slash command and decision channels also start turned off.
+</Warning>
+
+## Builder
+
+A panel is split into **steps**. Each step is one form with up to 5 questions, and a **Text Display** counts as one of them. Members click **Apply**, fill out every step and then click **Submit**. Kuyo saves their answers in between, so they can finish later. Saved answers expire after 6 hours without any changes.
+
+<Frame>
+  <img src="/images/builder.png" alt="" className="mx-auto" />
+</Frame>
+
+<Steps>
+  <Step title="Add a step" titleSize="h3">
+    Open the **Builder** and click **Add Step**. With more than one step you can **Reorder** them.
+  </Step>
+
+  <Step title="Add a question" titleSize="h3">
+    Open the step, click **Add Field** and pick a type. Click **Type** later if you want to change it.
+  </Step>
+
+  <Step title="Fill it in" titleSize="h3">
+    Set the label, description and the other options of the question. Use **Required** to decide if they have to answer it.
+  </Step>
+
+  <Step title="Check it" titleSize="h3">
+    Click **Preview** to see the step like a member would.
+  </Step>
+</Steps>
+
+The step's **Settings** let you rename it or clear all its questions.
+
+### Question Types
+
+<Tabs>
+  <Tab title="Text">
+    **Short Text**: A one-line answer.\
+    **Paragraph Text**: A longer answer over more lines.\
+    **Text Display**: Text they can read but not answer, like a hint or rules.
+
+    You can set a placeholder and a min and max length for text answers.
+  </Tab>
+
+  <Tab title="Choices">
+    **String Select**: A dropdown with up to 25 options.\
+    **Radio Group**: They pick one of up to 10 options.\
+    **Checkbox Group**: They tick as many of up to 10 options as you allow.\
+    **Checkbox**: A single yes or no box.
+
+    Every option has a label, and can have a description. Use **Options** to add them.
+  </Tab>
+
+  <Tab title="Pickers">
+    **User Select**, **Role Select**, **Mentionable Select** and **Channel Select** let them pick members, roles or channels from the server. For channels you can choose which channel types show up.
+  </Tab>
+
+  <Tab title="Files">
+    **File Upload**: They upload files, like screenshots. You can set how many files they need.
+  </Tab>
+</Tabs>
+
+## Reviewing
+
+Every submission has **Accept**, **Deny**, **Hold** and **Blacklist** buttons. Staff can't accept or deny their own submission. **Lookup** shows their past applications and lets staff leave notes about them.
+
+After a decision you can still **Undo Accept** or **Undo Deny**, which asks to confirm first. You can add the same confirm step to Accept and Deny. You can also turn on voting buttons, like up and down votes or yes, maybe and no, so staff can vote before someone decides or if you're setting up suggestions.
+
+<Tip>
+  Use **Role Triggers** to give the role on **Accept**, so you don't have to do it by hand.
+</Tip>
+
+`/panels submissions` lists every submission of a panel with a link to it, pending and on hold ones first. `/panels lookup` shows the history and notes of one user.
+
+## Settings
+
+Open a panel and click **Settings**. **Requirements**, **Filters**, **Limits** and **Suspicious User Warning** are inside **Behavior**. Everything is sorted into these sections:
+
+<AccordionGroup>
+  <Accordion title="Messages and Buttons">
+    Change every message Kuyo sends for this panel, like the panel message, the DM when someone gets accepted or the message when the panel is closed. Each one can use the default text, your own text or a [**template**](/creating-a-template), and most can be turned off.
+
+    Under **Buttons** you can change the Apply button, the Submit button and the step buttons. **Instant Apply** opens the form right away instead of the steps menu, but only works when the panel has one step. For submissions you can rename, move and hide the review buttons, and pick which ones still show after accept, deny or hold.
+
+    If review messages have too many buttons, you can move some of them into a **...** menu. This works for **Hold**, **Blacklist**, **Lookup** and the vote buttons. Open a button and tick **Add to "..." menu**, or pick the buttons under **Menu**. In **Menu** you can also give each one a header, a short description and an order. **Accept** and **Deny** always stay as normal buttons.
+  </Accordion>
+
+  <Accordion title="Channels">
+    **Panel channel**: Where the panel gets posted.\
+    **Review channel**: Where new submissions go.\
+    **Logs channel**: Where panel events get logged.\
+    **Decision Channels**: Posts accepted, denied and on hold submissions to their own channels. Turn on **Remove from review** to delete them from the review channel once they're decided.
+  </Accordion>
+
+  <Accordion title="Roles">
+    **Review Roles**: Who can accept, deny and manage submissions.\
+    **Notify Roles**: Who gets pinged on new submissions. Use `{review.roles}` in your submission message to ping them.
+  </Accordion>
+
+  <Accordion title="Requirements">
+    Who can apply. Anyone who doesn't meet them can't open the form.
+
+    **Account Age**: Minimum account age in days.\
+    **Time in Server**: Minimum days in the server.\
+    **Level**: A minimum and maximum [**level**](/levels).\
+    **Profile Picture**: Must have a custom or a default profile picture.\
+    **Name Includes**: Their display name or username has to include at least one of these words.\
+    **Roles**: Must have all, any or none of the roles you pick.\
+    **Server Boost**: Must be boosting, optionally for a minimum number of days.\
+    **Permissions**: Must have the permissions you pick.
+  </Accordion>
+
+  <Accordion title="Filters">
+    **Allow** only lets people apply who match a rule. **Ignore** blocks people who match a rule. Rules can match roles, members, words in their name, words in their answers and links in their answers.
+
+    If answers fail your word or link rules, **Log Only** pretends it worked but skips review, and **Submit Anyway** still sends it to the review channel.
+  </Accordion>
+
+  <Accordion title="Limits">
+    **Cooldowns**: How long someone has to wait after clicking Apply, submitting, getting accepted or getting denied.\
+    **Caps**: How many submissions one user can have pending, accepted, denied or in total, and how many the panel takes overall.\
+    **Auto Actions**: Pause or close the panel once it hits a number of pending, accepted, denied or total submissions.\
+    **Quiet Hours**: Hours in UTC when nobody can apply.
+  </Accordion>
+
+  <Accordion title="Suspicious User Warning">
+    Warns staff on the submission when the applicant looks risky. You can warn on a new account, short time in the server, their profile picture, words in their name, having or missing roles, and how often they applied or got denied before.
+  </Accordion>
+
+  <Accordion title="Behavior">
+    **Role Triggers**: Add, remove or toggle roles when someone submits, or gets accepted, denied or put on hold.\
+    **Status Colors**: The color of the submission message for each status.\
+    **Submission Reactions**: Up to 3 reactions added to every new submission.\
+    **Submission Thread**: Opens a public or private thread on each submission so staff can talk about it.\
+    **Anonymous**: Hides who applied. **Fully anonymous** hides them everywhere, **Show in logs only** keeps their name in the logs.\
+    **Delete Protection**: Reposts a submission if someone deletes its message.
+  </Accordion>
+
+  <Accordion title="Predefined Reasons">
+    Reasons staff can pick from when they accept, deny, hold or blacklist, so they don't have to type one every time.
+  </Accordion>
+
+  <Accordion title="Slash Commands">
+    Gives the panel its own slash command, like `/apply`. You pick the name, the description, who can use it, and if it opens the steps menu or the form right away.
+  </Accordion>
+</AccordionGroup>
+
+## Opening and Closing
+
+Use `/panels status` to open, close, pause or unpause a panel. You can pause it for a while, like 2h or 3d (up to 30 days). You can also do this with the buttons in **Settings**.
+
+To stop one person from applying, use `/panels blacklist add` with a reason. Leave the panel empty to block them from every panel, which needs **Manage Server**. `/panels cooldown add` makes them wait a set time before they can apply to any panel again. Use `/panels blacklist remove` and `/panels cooldown remove` to undo them.
+
+## Hubs
+
+A hub puts more than one panel on one message. Members pick the panel they want with a button or a dropdown. For example, if you have 2 panels, like applications for Moderator and Chat Moderator, you would add both of them to a hub and your hub will have 2 apply buttons (or dropdown options).
+
+<Steps>
+  <Step title="Create a hub" titleSize="h3">
+    In the `/panels menu`, click **Hubs**, then **Create** and give it a name.
+  </Step>
+
+  <Step title="Add your panels" titleSize="h3">
+    Click **Panels** and pick the panels that should be on the hub.
+  </Step>
+
+  <Step title="Pick the look" titleSize="h3">
+    Under **Picker**, pick **Buttons** for one apply button per panel, or **Dropdown** for one menu. Use **Labels** (for a dropdown) or **Location** (for buttons) to change how they look.
+  </Step>
+
+  <Step title="Set the message and channel" titleSize="h3">
+    Under **Message**, write your own or reuse one of your panel messages. Then set the **Channel** and click **Send**.
+  </Step>
+</Steps>
+
+With **Shared** you can pick one panel as the source. The settings you check, like messages, requirements or limits, then come from that panel for every application through the hub. The questions always stay on each panel.

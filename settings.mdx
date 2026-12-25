@@ -1,0 +1,105 @@
+---
+title: "Moderation Settings"
+description: "General moderation settings"
+"og:image": "https://media.kuyo.bot/docs-moderation.png"
+sidebarTitle: "Settings"
+icon: "settings"
+hideFooterPagination: true
+---
+You can access moderation settings in the `/settings menu`.
+
+## General Settings
+
+<Frame>
+  <img src="/moderation-settings.png" alt="Moderation Settings" title="Moderation Settings" className="mx-auto" />
+</Frame>
+
+**DM on punish** is enabled by default. If you turn this off, Kuyo will no longer DM members if they get punished, even if you have it enabled in the punishment settings. You can still enable DMs for a specific punishment when you run the command, by setting DM to on (same for off). Hardban and clear warns never send a DM, even with DM set to on.
+
+<Frame>
+  <img src="/images/dm-on-off.png" alt="" className="mx-auto" />
+</Frame>
+
+If **Only executor undo** is enabled, only the user that punished (and administrators) can undo that specific punishment. Only administrators can change this setting. The other general settings need **Manage Server**.
+
+If **reply to punish** is enabled, replying to a user's message with a punishment command will punish them.
+
+<Frame>
+  <img src="/images/reply-to-punish.png" alt="" className="mx-auto" />
+</Frame>
+
+**Create case on manual ban or unban**, **Create case on manual kick** and **Create case on manual timeout or untimeout** create a Kuyo case when someone punishes a member without Kuyo, either through Discord itself or with another bot. Closing that case will undo the punishment.
+
+If **DM user on manual case** is on, Kuyo also sends them your punish DM. This only works when **DM on punish** and that punishment's **DM this action** are on too. Kicked or banned users only get it if they share a server with Kuyo. Kuyo sends at most 10 of these DMs a minute, so after a big wave of bans the rest of the cases are made without a DM.
+
+If **Delete pinned messages when purging** is enabled, purge also deletes pinned messages. It's off by default, so pins are kept.
+
+Members with one of your **Bypass Roles** (up to 10) can't be punished with Kuyo. You can still unban them.
+
+**React to blocked message on punish** and **Reply to blocked message with invite info** work with Discord's own AutoMod. When AutoMod blocks a message, it posts an alert in your alert channel, and that alert is what Kuyo reacts or replies to. So you need an AutoMod rule that sends alerts to a channel.
+
+If **React to blocked message on punish** is enabled and someone is punished within 24 hours of their message getting blocked, Kuyo reacts to the alert with the punishment emoji. It only uses their newest alert, and undoing a punishment doesn't add a reaction. Bans, kicks and timeouts done without Kuyo get a reaction too.
+
+If **Reply to blocked message with invite info** is enabled and the blocked message contained an invite link, Kuyo replies to the alert with the invite info.
+
+<Frame>
+  <img src="/images/react-and-invite-info.png" alt="" className="mx-auto" />
+</Frame>
+
+---
+
+## Punishment Settings
+
+You can set defaults for each punishment in the **Punishments** menu.
+
+<Frame>
+  <img src="/punishment-settings.png" alt="Punishment Settings" title="Punishment Settings" className="mx-auto" />
+</Frame>
+
+Pick a punishment, then click **Edit Profile** to set its default reason, default duration and **DM this action**. For ban you can also set how many messages get deleted. **Options** has **Force Reason**, so staff have to give a reason, and **Confirm Before Run**, which is on by default and makes staff confirm mass actions, time actions, hardbans and clear warns before they run.
+
+**DM this action** on a punishment is only used when **DM on punish** is on in the general settings.
+
+If **DM on punish** (in the general settings) is off, nobody gets a punish DM, even when **DM this action** is on (for example for ban).\
+If DM on punish (in the general settings) is on but DM this action is off (for example for ban), bans still do not DM them.\
+Basically, for Kuyo to DM them both settings need to be enabled. The only true override is the setting in the slash command as shown above.
+
+Certain commands have role actions. If you used the setup command for any of the mute settings, your muted role will automatically be added here. You can find the quarantine role settings in the **Quarantine** menu.
+
+For mute, **Options** also has **Mute Uses Timeout**, which is on by default. While it is on, <u>/mute</u> and <u>/timeout</u> do the same thing, but role actions will still run if set up for `/mute`. **Repeat Mute** decides what happens when you mute someone who is already muted: Kuyo can refuse, add the new time on top, or replace the old mute with the new one. If you ran `/setup mute`, **Future Channels** adds your mute roles to every channel you create later.
+
+<Warning>
+  If you have autorole set up and a quarantined user leaves, Kuyo will not autorole them if they join back. The same goes for mutes that use role actions. A mute that is only a Discord timeout doesn't stop autorole.
+</Warning>
+
+---
+
+## Customize Messages
+
+<Frame>
+  <img src="/images/Screenshot-2026-12-22-at-10.04.48-AM.png" alt="Screenshot 2026 12 22 At 10 04 48 AM" title="Screenshot 2026 12 22 At 10 04 48 AM" className="mx-auto" />
+</Frame>
+
+In the **Messages** tab, you can customize every single confirm and DM message. You can find a list of variables in the text display, or in `/resources variables`. **Link Template** uses one of your templates for that message instead, and **Unlink Template** goes back to the text. **Reset** puts one message, all confirms, all DMs or everything back to the default.
+
+---
+
+## Vote Ban/Kick/Mute
+
+Vote commands are off by default. Turn them on in `/settings menu` > **Moderation** > **Vote** under **Enabled Votes**. Once on, anyone in the server can start a vote with `/vote ban`, `/vote kick` or `/vote mute`, no permissions needed.
+
+Kuyo posts the vote and reacts with a yes and a no emoji. When the vote time is up, Kuyo counts the reactions (without its own). If there are at least 3 yes votes and more yes than no votes, the punishment runs. The yes from the person who started the vote doesn't count. A tie fails.
+
+All three times are set in the **Durations** field, like `30m / permanent / 1h`.
+
+| Setting       | Default                       |
+| ------------- | ----------------------------- |
+| Vote time     | 30 minutes. Can be 1m to 24h. |
+| Ban duration  | Permanent                     |
+| Mute duration | 1h                            |
+
+`/vote ban` and `/vote mute` also have a duration option to override the default. While **Mute Uses Timeout** is on, a mute vote lasts 28 days at most, because that is the longest Discord timeout. You can change the emojis under **Reaction Emojis**, and the **Vote Message** and **Confirm Message** in the same menu.
+
+A passed vote opens a normal case with the reason "Voteban started by (name)." Kick and mute votes say Votekick or Votemute instead. Members can't start a vote against someone with a higher role than their own, and Kuyo's role has to be above that person too. The server owner, Kuyo and members with a bypass role can't be voted on, and you can't start a vote against yourself. Kick and mute votes only work on people in the server, but a ban vote works on anyone.
+
+Only one vote can be open per channel, and up to 8 per server. The person who started it or staff with Manage Messages or Manage Server can end it early with `/vote cancel`, and nobody gets punished.

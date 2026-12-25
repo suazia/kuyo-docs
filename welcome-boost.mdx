@@ -1,0 +1,101 @@
+---
+title: "System Messages"
+description: "Set up welcome, goodbye and boost messages"
+"og:image": "https://media.kuyo.bot/docs-messages.png"
+sidebarTitle: "Welcome, Goodbye and Boost"
+hideFooterPagination: true
+---
+## Welcome & Goodbye Messages
+
+Setting up a welcome message is basically the same as a goodbye message, so it will only be explained once, using welcome as an example.
+
+To configure a welcome message, do `/system welcome menu`. Here you can add a normal welcome message, or click **Poj** to set up Ping on Join. You need **Manage Server** for all three menus on this page.
+
+<Frame>
+  <img src="/images/system-welcome-menu.png" alt="" className="mx-auto" />
+</Frame>
+
+### Welcome Messages
+
+Click **Add** to add a message, then select where you want the welcome message to send. Click **Next** and select a template (for template help, visit **[this link](/creating-a-template)**).
+
+<Warning>
+  Your welcome message will use the pingable settings of the template. Meaning if pingable is off, it will not mention anyone. This includes variables like \{user.mention}.
+</Warning>
+
+Once selected you can change its settings.
+
+| Setting               | Explanation                                                                                                                                                                 |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Send as DM            | DM the user the welcome message. Pick no channel to only send the DM, or pick channels to send it in both places.                                                           |
+| Ignore Bots           | Do not welcome bots.                                                                                                                                                        |
+| Webhook               | Make the welcome message send as a webhook with its own name and avatar.                                                                                                    |
+| Send Delay            | Wait before sending, up to 5 minutes.                                                                                                                                       |
+| Auto Delete           | Delete the welcome message after 2 to 60 seconds.                                                                                                                           |
+| Delete on Leave       | The welcome message will automatically delete once a user leaves (max window is 7 days).                                                                                    |
+| Wait for Onboarding   | Will wait for the user to finish onboarding and rules screening.                                                                                                            |
+| Verification          | For Kuyo's **[Verification](/verification)**. **Wait for Verification** greets people after they verify, and anyone who doesn't have to verify gets it right away. **Unverified Only** greets only people who still have to verify, right when they join, and everyone else gets nothing. If you tick both, Unverified Only is used. |
+| Variations            | Add up to 10 more templates. **Random** ones get picked at random, **Percent** ones by a chance you set, **Milestone** ones for a member number like the 1000th, and **Rejoin** ones for people who were here before. **Order** decides how the random ones take turns: **Random**, **Shuffle, no repeats** or **In order**. |
+
+**Wait for Onboarding** is for Discord's own onboarding and rules screening in your server settings. **Verification** is for Kuyo's verification.
+
+### Slots
+
+You can have 3 welcome messages running at once. Every channel a welcome posts in uses one slot, a welcome that only sends a DM uses one too, and every Ping on Join channel uses one as well. For example, a welcome in #general, a DM-only welcome and Ping on Join in #rules uses all 3. You can save up to 8, but only 3 can be on at the same time.
+
+If someone leaves and rejoins over and over, Kuyo welcomes them at most 3 times in 15 minutes, so they can't spam your welcome channel.
+
+## Ping on Join
+
+Ping on Join sends a simple mention of the new member in one or more channels and deletes it after a set time. This is useful to point people to a channel like #rules or #roles, since they get a notification there.
+
+| Setting                | Explanation                                                                   |
+| ---------------------- | ----------------------------------------------------------------------------- |
+| Channels               | Where to ping them. Each channel uses one welcome slot.                       |
+| Send Delay (Seconds)   | How long to wait before pinging, up to 60 seconds.                            |
+| Delete After (Seconds) | How long until the ping gets deleted, up to 60 seconds. 5 by default, 0 keeps it. |
+| Wait for Verification  | Hold the ping until they pass verification, same as on welcome messages.      |
+| Unverified Only        | Only pings people who still have to verify, right when they join. People who don't get the Unverified Role from **[Verification](/verification)** aren't pinged. Use it to send new members to your verify channel. |
+
+Learn more about limits **[here](/limits)**.
+
+## Goodbye Messages
+
+Goodbye messages work the same way with `/system goodbye menu`, with a few differences:
+
+| Setting           | Explanation                                                             |
+| ----------------- | ----------------------------------------------------------------------- |
+| Skip Kick and Ban | Don't send a goodbye when someone gets kicked or banned. On by default. |
+| Variations        | Up to 5 instead of 10, with the same **Order** choice as welcome.      |
+
+Goodbye has no Delete on Leave, Wait for Onboarding or Wait for Verification, since the member is already gone. A goodbye DM only reaches them if they still share a server with Kuyo and have DMs open.
+
+## Boost Messages
+
+Open the `/system boost menu`, click **Add** and select an event. \
+There are 4 events to choose from:
+
+| Event      | Explanation                                                  |
+| ---------- | ------------------------------------------------------------ |
+| Boost      | Triggers if a user boosts the server.                        |
+| Unboost    | Triggers if a user unboosts the server.                      |
+| Level Up   | Triggers if the server goes up a level (Level 1 -> 2 -> 3).  |
+| Level Down | Triggers if the server goes down a level (Level 3 -> 2 -> 1). |
+
+Once an event is selected, you can select whether you want the message to send to a channel or the user's DMs and then a template (for template help, visit **[this link](/creating-a-template)**).
+
+<Warning>
+  Your boost message will use the pingable settings of the template. Meaning if pingable is off, it will not mention anyone. This includes variables like \{user.mention}.
+</Warning>
+
+| Setting                     | Explanation                                                                                                                                                                                                                       |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Send as DM                  | DM the boost message. This will use one of the 4 boost slots.                                                                                                                                                                     |
+| Send Delay                  | Wait before sending, up to 5 minutes.                                                                                                                                                                                             |
+| Auto Delete                 | Delete the message after 2 to 60 seconds.                                                                                                                                                                                         |
+| Variations                  | Select up to 5 more templates. **Order** decides how they take turns: **Random** (repeats can happen), **Shuffle, no repeats** or **In order**.                                                                                        |
+| Webhook                     | Make the boost message send as a webhook.                                                                                                                                                                                         |
+| Only First Time Boosts      | Only sends the message on the first boost. Make sure the boost system message is enabled, otherwise Kuyo will not know how often someone boosts. (Server Settings -> Engagement -> Send a message when someone boosts the server) |
+| Delete Boost System Message | Delete the boost system message(s).                                                                                                                                                                                               |
+
+Click **Settings** in the `/system boost menu` to pick up to 3 **Award Roles**. Members get them when they boost and lose them when they unboost.

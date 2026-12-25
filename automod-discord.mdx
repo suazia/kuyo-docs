@@ -1,0 +1,18 @@
+---
+title: "Discord AutoMod"
+description: "Punish people who trip your Discord AutoMod rules"
+"og:image": "https://media.kuyo.bot/docs-automod.png"
+icon: "shield-ban"
+hideFooterPagination: true
+---
+You can find this module in the `/automod menu` under **Discord AutoMod**, where it's called **Actions**. You can also open it with `/automod discord actions`. If you haven't set up a rule before, read **[this page](/automod)** first.
+
+| Module          | What it does                                                            |
+| --------------- | ----------------------------------------------------------------------- |
+| Discord AutoMod | Runs your actions when someone trips one of your Discord AutoMod rules. |
+
+Discord's own AutoMod can block messages and time people out, but it can't warn, kick or ban anyone. Pick the Discord rule, click **Add Group**, set how often they have to trip it and add your actions. By default one trip within 2 minutes is enough, and **Time to count them** goes up to 15 minutes.
+
+Kuyo needs **Manage Server** to see your Discord AutoMod rules. Groups don't count toward your Automod rule limits.
+
+If more than one group trips at once, only the one with the faster rate runs, like 3 times in 30s over once in 2 minutes. With equal rates, the harsher punishment wins.

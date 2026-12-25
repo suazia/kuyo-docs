@@ -1,0 +1,47 @@
+---
+title: "Reaction Roles"
+description: "Let members pick their own roles by reacting to a message"
+"og:image": "https://media.kuyo.bot/docs-modules.png"
+icon: "sticker"
+hideFooterPagination: true
+---
+You can set up reaction roles in the `/reactionrole menu`. You need **Manage Server** to use it. Reaction roles go on a message that already exists, so send your message first, for example with a template. You can have up to 15 messages with reaction roles, and each message can have up to 20 emojis.
+
+## Setup
+
+<Steps>
+  <Step title="Add the message" titleSize="h3">
+    Click **Add** and paste the link to your message.
+  </Step>
+
+  <Step title="Add reactions" titleSize="h3">
+    Click **Reactions**, then **Add Reaction** and enter an emoji. Then pick the roles under **Add Roles**, **Remove Roles**, **Toggle Roles** or **Set Roles**. An emoji can have up to 10 roles across these lists.
+  </Step>
+
+  <Step title="Apply" titleSize="h3">
+    Click **Apply Reactions** so Kuyo puts the emojis on the message.
+  </Step>
+</Steps>
+
+By default, members get the roles when they react and lose them when they remove their reaction. Besides adding roles, an emoji can also remove roles, toggle them or set them. **Set Roles** gives the roles and takes away their other roles from this message. **Claim Cap** limits how many people can get an emoji's roles, and 0 means no limit. A spot opens up again when someone loses the role, like when they remove their reaction, or when they leave the server.
+
+## Modes
+
+**Normal**: Members can react with as many emojis as they want.\
+**Unique**: Members can only pick one. Picking a new emoji removes the old one and its roles, useful for things like color roles.\
+**Verify**: Members react once to get the roles, and Kuyo removes the reaction right away. They keep the roles. This mode never takes roles away, so the Remove list is ignored and Toggle only gives roles.\
+**Reversed**: Swaps the lists, so reacting takes the Add roles and gives the Remove roles. Set Roles are taken away when they react and given back when they remove the reaction.
+
+In **Behavior** you can also turn off **Undo On Unreact** if removing a reaction should do nothing, or turn on **Remove User Reactions** so Kuyo removes their reaction after the roles change. Turning on **Remove User Reactions** also turns off **Undo On Unreact**. **Lock** pauses role changes on the message until you unlock it. `/reactionrole lock` and `/reactionrole unlock` do the same for one message or all of them.
+
+## Who can use it
+
+**Required Roles**: Members need one of these roles to use the message.\
+**Blocked Roles**: Members with one of these roles can't get roles from it, but they can still remove them. If a role is in both lists, Blocked wins.\
+**Max Roles From Message**: How many roles from this message one person can have at once, up to 25. 0 means no limit.
+
+You can pick up to 5 Required Roles and 5 Blocked Roles. A role someone gets from the same reaction doesn't count as a Required Role.
+
+If someone removed Kuyo's reactions from a message, use `/reactionrole repair` to put them back. `/reactionrole move` moves the setup to another message, `/reactionrole copy` copies it and keeps the old one, and `/reactionrole remove` stops reaction roles on a message. Moving leaves the old reactions on the old message, and `/reactionrole remove` only clears the reactions if you turn on `clear_reactions`.
+
+If the message, its channel or its thread gets deleted, Kuyo removes the setup by itself.

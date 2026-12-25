@@ -1,0 +1,27 @@
+---
+title: "Auto Role"
+description: "Give roles to new members and bots"
+"og:image": "https://media.kuyo.bot/docs-modules.png"
+icon: "user-plus"
+hideFooterPagination: true
+---
+
+You can set up Auto Role in the `/autorole menu`. 
+
+<Frame>
+  ![Autorole Menu](/autorole-menu.png "Autorole Menu")
+</Frame>
+
+You need **Manage Server** to use it, and Kuyo needs **Manage Roles**. Humans and bots have separate role lists, so you can give them different roles. Each list holds up to 25 roles.
+
+In **Humans** you can also set a **Young Account Age**, like 7d, 1mo or 1y, up to 5 years. Accounts younger than that only get the **Young Account Roles**, not the normal human roles. This is useful if only new accounts should **[verify](/verification)**. You can have one young account setup.
+
+In **Settings** you can turn on **Wait for Rules Screening**, set a **Delay** of up to 24 hours (like 5s, 1m or 2h), and pick **Ignored Roles**. The delay only applies to new joins. Ignored roles are only skipped during a sync. Turn on **Don't sync Young Roles** if a sync should act like you have no young account setup. Young accounts then get your normal human roles from a sync, while new joins still use the young setup.
+
+Turn on **Wait for Verify** to hold the join roles while they have the Unverified Role from **[Verification](/verification)**. This only works for humans, and only while Verification is set up. If the Unverified Role is in your list, it still gets added right away, and the other roles follow once they pass.
+
+You can **Sync** to add missing join roles to people already in the server. A sync can also take roles away, because each member keeps either the young roles or the human roles, never both. With **Wait for Verify** on, a sync never gives out the Unverified Role. `/autorole sync cancel` stops a sync that is running, and `/autorole reset` clears all Auto Role settings.
+
+<Info>
+  Roles have to be below Kuyo's top role. They also have to be below your own top role, unless you own the server. Roles with moderation permissions can only be saved by an admin, who has to confirm it first.
+</Info>

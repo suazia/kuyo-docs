@@ -1,0 +1,26 @@
+---
+title: "Chat Revive"
+description: "Posts a message when a channel has been quiet for too long"
+"og:image": "https://media.kuyo.bot/docs-messages.png"
+icon: "heart-pulse"
+hideFooterPagination: true
+---
+## Setup
+
+<Steps>
+  <Step title="Open the /revive menu" titleSize="h3">
+    You need **Manage Server**, and Chat Revive has to be turned on in the menu before you can change anything else. Select up to 3 channels (text, announcement, or threads). You can set the message as plain text or select a template.
+  </Step>
+
+  <Step title="Set quiet time" titleSize="h3">
+    Quiet after is how long the channel has to sit with no activity before Kuyo posts. Minimum **15 minutes**, maximum **3 days**. Optionally set a cooldown (a wait between revives, 15 minutes to 7 days) and messages after revive (1-100 messages have to be sent after a revive before another can happen).
+  </Step>
+</Steps>
+
+## What counts as activity
+
+By default, bots and webhooks do not reset the quiet timer. You can also ignore specific users or roles (up to 10 each) so they do not keep the channel "alive".
+
+<Note>
+  **@here** and **@everyone** pings work in Chat Revive, but only in plain text, and you need **Mention Everyone** to save them. In templates they are always blocked, and the template has to be pingable to ping a role or user. Each time Kuyo posts, it checks that whoever last changed a Chat Revive setting still has **Mention Everyone**. If they left or lost it, the revive still sends, but without its **@here**, **@everyone** and role pings, and without any ping in a template.
+</Note>

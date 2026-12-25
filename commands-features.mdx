@@ -1,0 +1,161 @@
+---
+title: "Commands & Features"
+description: "Control who can use commands and features"
+"og:image": "https://media.kuyo.bot/docs-moderation.png"
+sidebarTitle: "Access Control"
+icon: "lock-keyhole"
+hideFooterPagination: true
+---
+There is a difference between what a slash command requires to show vs what it requires to run. Every command either requires no permissions (like `/ping`) or **Manage Messages** (like `/ban`). Kuyo runs an extra permissions check every time someone runs a command, so only people who have the **Ban Members** permission can actually use `/ban`. Otherwise, access control (override specifically) wouldn't work due to how slash commands are displayed.
+
+<Info>
+  You can see your entire setup with a list of commands (including disabled, restricted, etc. commands) in the `/settings menu`.
+</Info>
+
+You need **Manage Server** to disable, enable, restrict and unrestrict commands and to set cooldowns. Overrides and `/commands only` need **Administrator**. None of these rules apply to the server owner. `/feature`, `/block` and `/settings` can't be disabled, restricted or overridden, so you can't lock yourself out of fixing a rule.
+
+`/commands list` links to the full command list, or shows your server's rules if you can manage the server. `/commands alias` lets you add your own short names for commands.
+
+## Commands
+
+<AccordionGroup>
+  <Accordion title="Enable/Disable" defaultOpen>
+    <Frame>
+      <img src="/images/command-access-disable.png" alt="" className="mx-auto" />
+    </Frame>
+
+    <Tabs>
+      <Tab title="Action">
+        Disable or enable a command for a scope.
+      </Tab>
+
+      <Tab title="Command">
+        The command name. You can disable an entire command group as well.\
+        For example: `alias.*` would disable `alias add`, `alias remove`, and `alias list`.
+      </Tab>
+
+      <Tab title="Target">
+        Disable/Enable a command (group) for a user, a role, in a channel or for the entire server.
+      </Tab>
+
+      <Tab title="Silent">
+        If set to true, the error that usually sends saying the command is disabled will not send.
+      </Tab>
+    </Tabs>
+  </Accordion>
+
+  <Accordion title="Restrict/Unrestrict">
+    You can restrict a command (group) to a target, so only that scope can use it.
+
+    <Frame>
+      <img src="/images/restrict-command.png" alt="" className="mx-auto" />
+    </Frame>
+
+    <Tabs>
+      <Tab title="Command">
+        The command name. You can restrict an entire command group as well.\
+        For example: `alias.*` would restrict `alias add`, `alias remove`, and `alias list`.
+      </Tab>
+
+      <Tab title="Target">
+        Restrict a command (group) to a user, a role, or to a channel.
+      </Tab>
+
+      <Tab title="Bypass">
+        If bypass is set to true, anyone no matter what permissions they have will be able to use that command.\
+        For example, if you restrict the alias command to the cmds channel with bypass enabled, anyone can use that command in this channel.
+      </Tab>
+
+      <Tab title="Silent">
+        If set to true, Kuyo doesn't tell people the command is restricted.
+      </Tab>
+    </Tabs>
+  </Accordion>
+
+  <Accordion title="Override/Unoverride">
+    Add an override to a command, so anyone can use it, without the usual permissions.
+
+    <Frame>
+      <img src="/images/override-command.png" alt="" className="mx-auto" />
+    </Frame>
+
+    <Tabs>
+      <Tab title="Command">
+        The command name. You can override an entire command group as well.\
+        For example: `alias.*` would override `alias add`, `alias remove`, and `alias list`.
+      </Tab>
+
+      <Tab title="Target">
+        Add an override for a command (group) to a user, a role, or to a channel.\
+        For example, everyone would have access to the alias command in the cmds channel.
+      </Tab>
+    </Tabs>
+  </Accordion>
+
+  <Accordion title="Cooldowns">
+    Add a cooldown with max uses to a command.
+
+    <Frame>
+      <img src="/images/cooldown-command.png" alt="" className="mx-auto" />
+    </Frame>
+
+    <Tabs>
+      <Tab title="Action">
+        Set or clear a cooldown.
+      </Tab>
+
+      <Tab title="Command">
+        The command name. You can add a cooldown to an entire command group as well.\
+        For example: `alias.*` would add a cooldown to `alias add`, `alias remove`, and `alias list`.
+      </Tab>
+
+      <Tab title="Target">
+        Add a cooldown for a command (group) to a user, a role, a channel or the entire server.
+      </Tab>
+
+      <Tab title="Uses">
+        The max uses in the window before the cooldown starts, from 1 to 100.\
+        For example, you can use alias once every 30 seconds.
+      </Tab>
+
+      <Tab title="Duration">
+        The cooldown duration, from 1 second to 24 hours.
+      </Tab>
+
+      <Tab title="Silent">
+        If set to true, Kuyo doesn't tell people how long they have to wait.
+      </Tab>
+    </Tabs>
+
+    <Info>
+      Your cooldown is added on top of Kuyo's own cooldowns. It never makes a command usable more often than Kuyo already allows.
+    </Info>
+  </Accordion>
+
+  <Accordion title="Only">
+    Locks the entire bot's commands down to one target, so nobody (other than the server owner) can use them. Everyone else gets a message saying the bot is restricted to that target. You can only set one target at a time, so remove the old one with `/commands only remove` before you add a new one.
+
+    <Frame>
+      <img src="/images/commands-only.png" alt="" className="mx-auto" />
+    </Frame>
+  </Accordion>
+</AccordionGroup>
+
+## Features
+
+`/feature access` works the same way but for whole modules instead of single commands or command groups.\
+For example, disabling a feature like TTS would also disable its commands, like `/tts join`. You can change several features at once by separating them with commas. `/feature menu` and `/feature list` show your feature rules.
+
+## Blocking a Target
+
+You can make Kuyo fully ignore a target with this feature. A blocked target gets no response from Kuyo and their button clicks are ignored, so slash commands may look like they failed. You can block up to 25 users, roles and channels in total. The server owner can't be blocked.
+
+```typescript
+/block access action:Add
+```
+
+You can also make Kuyo ignore everyone but a target, similar to `/commands only` but silent. This needs **Administrator**, and like `/commands only` it takes one target at a time.
+
+```typescript
+/block only add
+```

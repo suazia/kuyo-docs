@@ -1,0 +1,225 @@
+---
+title: "Social Notifications"
+description: "Post in your server when a creator uploads, goes live or posts"
+"og:image": "https://media.kuyo.bot/docs-modules.png"
+icon: "bell-ring"
+hideFooterPagination: true
+---
+Social Notifications posts a message in your server when a creator uploads a YouTube video, goes live on Twitch or posts on Bluesky. You set it up in the `/notify menu`, and you need **Manage Server** to open it.
+
+## Adding a creator
+
+Click **YouTube**, **Twitch** or **Bluesky** in the menu, then click **Add**. In the window that opens, paste the creator, pick the channel the alerts should post in, and tick which alerts you want.
+
+| Platform | What to paste                                              |
+| -------- | ---------------------------------------------------------- |
+| YouTube  | Their channel link, their @handle or their channel id.     |
+| Twitch   | Their channel link or their username.                      |
+| Bluesky  | Their profile link or their handle, like `name.bsky.social`. |
+
+Kuyo only posts about new things. Anything the creator posted before you added them is skipped, so the first alert shows up with their next video, stream or post.
+
+<Info>
+  Kuyo needs **View Channel**, **Send Messages** and **Embed Links** in the channel. In a thread it needs **Send Messages in Threads**.
+</Info>
+
+### How many creators you can add
+
+Every creator you add is called a watch. You can have 5 watches on each platform, so 5 on YouTube, 5 on Twitch and 5 on Bluesky. A [**subscription**](/subscription) raises that to 10 each. Learn more about limits **[here](/limits)**.
+
+If you want the same creator in two channels, add them twice, once for each channel. That uses 2 watches.
+
+You can also use slash commands, like `/notify youtube add`, `/notify twitch remove` or `/notify bluesky list`.
+
+## Changing a watch
+
+Open the platform in the `/notify menu` and click the pencil next to a creator. This opens the creator's page.
+
+| Button        | What it does                                                                                              |
+| ------------- | --------------------------------------------------------------------------------------------------------- |
+| On/off button | Turns the watch off or on. While it's off nothing posts, but your settings are kept. It still counts as a watch. |
+| **Channel**   | Change the channel, which alerts you get, and the filters.                                                |
+| **Messages**  | Change what the alerts look like.                                                                          |
+
+## Which alerts you get
+
+You pick these when you add a creator, and you can change them later under **Channel**.
+
+<Tabs>
+  <Tab title="YouTube">
+    New videos (**Long Video**) are on by default. You can also turn on **Short** and **Live**.
+
+    **Live** includes premieres and scheduled streams. Kuyo posts when they start, not when they get scheduled.
+  </Tab>
+
+  <Tab title="Twitch">
+    Kuyo always posts when the streamer goes live. Under **When the Stream Ends** you choose what happens to that message after the stream:
+
+    | Option                  | What it does                                        |
+    | ----------------------- | --------------------------------------------------- |
+    | Do nothing              | The live message stays as it is. This is the default. |
+    | Post a message          | Kuyo posts a new message saying the stream ended.   |
+    | Edit the live message   | Kuyo changes the live message to say the stream ended. |
+    | Delete the live message | Kuyo deletes the live message.                      |
+
+    If the stream crashes and comes back within 10 minutes, Kuyo doesn't post again. It keeps using the first message.
+  </Tab>
+
+  <Tab title="Bluesky">
+    Normal posts (**Post**) are on by default. You can also turn on **Quote**, **Reply** and **Repost**.
+  </Tab>
+</Tabs>
+
+## Filters
+
+Filters decide which uploads get an alert. Open the creator's page and click **Channel** to set them.
+
+**Required Words**\
+Kuyo only posts if the title has at least one of these words. For example, with `giveaway` here, a video called "Huge giveaway!" gets an alert, but "My morning routine" doesn't.
+
+**Blocked Words**\
+Kuyo never posts if the title has one of these words. For example, add `sponsored` to skip sponsored videos.
+
+**Games**\
+Twitch only. Kuyo only posts if they are streaming one of these games, like `Valorant`.
+
+Put a comma between words, up to 20 per box. Capital letters don't matter. Kuyo matches whole words only, so blocking `ad` doesn't block `made`. On Bluesky the post text is checked, since posts don't have a title.
+
+## Messages
+
+Each type of alert has its own message, so a new video and a live stream can look different. Open the creator's page and click **Messages**, then pick the alert you want to change from the dropdown. The preview shows what it looks like, using the creator's latest real post.
+
+<Frame>
+  ![Twitch Live Message](/twitch-live-message.png "Twitch Live Message")
+</Frame>
+
+| Button               | What it does                                                                                            |
+| -------------------- | ------------------------------------------------------------------------------------------------------- |
+| **Edit Message**     | Write your own message, or pick one of your templates instead.                                          |
+| **Reset to Default** | Go back to Kuyo's message.                                                                              |
+| **Post As Creator**  | The alert shows the creator's name and profile picture instead of Kuyo's. It's green when it's on. Kuyo needs **Manage Webhooks** for this. |
+| **Test**             | Posts the alert once in the channel so you can see it. Tests never ping anyone.                         |
+
+### Writing your own message
+
+This is Kuyo's message for a new YouTube video. You can copy it and change it.
+
+```
+### {platform.emoji} {creator}
+-# New video, {posted}
+{button:Watch|{link}}
+{separator}
+**{title}**
+{image:{thumbnail}}
+```
+
+The words in `{}` are variables. Kuyo fills them in for every alert, so `{creator}` becomes the creator's name, `{title}` the video title and `{link}` the link to it. Every variable is listed at the bottom of this page.
+
+`{button:Watch|{link}}` adds a button called Watch that opens the link. When it's right under the first line, it shows on the right side of it, like in the picture above.
+
+To send one of your templates instead, type its name in the **Template** box of the same window (for template help, visit **[this link](/creating-a-template)**).
+
+### Pings
+
+Kuyo's message never pings anyone. If you want a ping, add it to your own message, for example `@everyone` on the first line. To ping a role, write `<@&ROLE_ID>` with the role's id.
+
+Pinging a user, or a role that everyone is allowed to mention, always works. For **@everyone**, **@here** and other roles, the person who saves the message needs **Mention Everyone** in the alert channel. If they don't have it, the message still saves, but those pings won't notify anyone, and Kuyo tells you which ones.
+
+## Good to know
+
+- Kuyo posts at most 5 alerts per creator every 10 minutes, so one busy creator can't flood your channel.
+- If Kuyo loses permission to post in the channel, it turns the watch off. Fix the permissions, then open **Channel** and save to turn it back on.
+- If someone deletes the webhook used by **Post As Creator**, alerts post as Kuyo again until you turn it off and on.
+- Deleting a channel deletes the watches in it.
+- If Kuyo leaves your server, your watches pause and start again when Kuyo is added back.
+- `/notify reset` deletes every watch in the server. Pick a `platform` to only delete that platform's watches. Your templates are kept.
+
+## Variables
+
+These work in your own messages and in templates you use for alerts.
+
+<AccordionGroup>
+  <Accordion title="All platforms">
+    | Variable           | What it does                                          |
+    | ------------------ | ----------------------------------------------------- |
+    | `{creator}`        | The creator's display name.                           |
+    | `{creator.name}`   | The creator's handle or username.                     |
+    | `{creator.id}`     | The creator's id on that platform.                    |
+    | `{creator.url}`    | Link to the creator's channel or profile.             |
+    | `{creator.avatar}` | The creator's profile picture url.                    |
+    | `{platform}`       | YouTube, Twitch or Bluesky.                           |
+    | `{platform.emoji}` | The platform's emoji.                                 |
+    | `{kind}`           | What happened, like Video, Short, Live, Post or Repost. |
+    | `{title}`          | Title of the video, stream or post.                   |
+    | `{text}`           | The description or post text.                         |
+    | `{link}`           | Link to the video, stream or post.                    |
+    | `{thumbnail}`      | The thumbnail or first image url.                     |
+    | `{posted}`         | When it was posted, as a relative time.               |
+    | `{posted.time}`    | When it was posted, as a full date and time.          |
+  </Accordion>
+
+  <Accordion title="YouTube">
+    | Variable                      | What it does                                         |
+    | ----------------------------- | ---------------------------------------------------- |
+    | `{youtube.channel}`           | Channel name.                                        |
+    | `{youtube.channel.name}`      | Channel handle.                                      |
+    | `{youtube.channel.id}`        | Channel id.                                          |
+    | `{youtube.channel.url}`       | Link to the channel.                                 |
+    | `{youtube.channel.avatar}`    | Channel picture url.                                 |
+    | `{youtube.video.id}`          | Video id.                                            |
+    | `{youtube.video.title}`       | Video title.                                         |
+    | `{youtube.video.description}` | Video description.                                   |
+    | `{youtube.video.url}`         | Link to the video, or the Shorts link for a Short.   |
+    | `{youtube.video.short_url}`   | The short youtu.be link.                             |
+    | `{youtube.video.thumbnail}`   | Thumbnail url.                                       |
+    | `{youtube.video.duration}`    | Video length, like 12:34.                            |
+    | `{youtube.video.published}`   | When the video was published.                        |
+    | `{youtube.live.viewers}`      | How many people are watching the live.               |
+    | `{youtube.live.started}`      | When the live started.                               |
+    | `{youtube.live.scheduled}`    | When a scheduled live starts.                        |
+  </Accordion>
+
+  <Accordion title="Twitch">
+    | Variable                     | What it does                              |
+    | ---------------------------- | ----------------------------------------- |
+    | `{twitch.streamer}`          | Display name.                             |
+    | `{twitch.streamer.name}`     | Username.                                 |
+    | `{twitch.streamer.id}`       | User id.                                  |
+    | `{twitch.streamer.url}`      | Link to the channel.                      |
+    | `{twitch.streamer.avatar}`   | Profile picture url.                      |
+    | `{twitch.stream.id}`         | Stream id.                                |
+    | `{twitch.stream.title}`      | Stream title.                             |
+    | `{twitch.stream.game}`       | The game or category being streamed.      |
+    | `{twitch.stream.game.image}` | Cover image url of that game.             |
+    | `{twitch.stream.url}`        | Link to watch the stream.                 |
+    | `{twitch.stream.thumbnail}`  | Stream preview image url.                 |
+    | `{twitch.stream.started}`    | When the stream went live.                |
+    | `{twitch.stream.ended}`      | When the stream ended.                    |
+    | `{twitch.stream.duration}`   | How long the stream was, like 3h 12m.     |
+    | `{twitch.stream.language}`   | Stream language.                          |
+    | `{twitch.stream.tags}`       | Stream tags.                              |
+  </Accordion>
+
+  <Accordion title="Bluesky">
+    | Variable                    | What it does                                            |
+    | --------------------------- | ------------------------------------------------------- |
+    | `{bluesky.account}`         | Display name.                                           |
+    | `{bluesky.account.name}`    | Handle.                                                 |
+    | `{bluesky.account.id}`      | Account id (did).                                       |
+    | `{bluesky.account.url}`     | Link to the profile.                                    |
+    | `{bluesky.account.avatar}`  | Profile picture url.                                    |
+    | `{bluesky.post.id}`         | Post id.                                                |
+    | `{bluesky.post.text}`       | Post text.                                              |
+    | `{bluesky.post.url}`        | Link to the post.                                       |
+    | `{bluesky.post.image}`      | First image in the post.                                |
+    | `{bluesky.post.images}`     | How many images the post has.                           |
+    | `{bluesky.post.author}`     | Who wrote the post. On a repost, the original author.   |
+    | `{bluesky.post.author.url}` | Link to that author's profile.                          |
+    | `{bluesky.post.link}`       | The link shared in the post.                            |
+    | `{bluesky.post.link.title}` | Title of that link.                                     |
+    | `{bluesky.quote.url}`       | Link to the quoted post.                                |
+    | `{bluesky.reply.url}`       | Link to the post being replied to.                      |
+  </Accordion>
+</AccordionGroup>
+
+Add `.orempty` to a variable, like `{title.orempty}`, to hide the whole line when it has no value.

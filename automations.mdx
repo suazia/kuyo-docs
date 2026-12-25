@@ -1,0 +1,81 @@
+---
+title: "Template Automations"
+og:image: "https://media.kuyo.bot/docs-messages.png"
+sidebarTitle: "Automations"
+hideFooterPagination: true
+---
+
+<CodeGroup>
+
+```text command
+$automation
+```
+
+</CodeGroup>
+
+## Scheduling Templates
+
+<Steps>
+</Steps>
+
+To schedule a template, do `/template automation` and click **Add**, select **Schedule** and choose a template. You can also start from `/template schedule`, which lets you pick from your user or server templates. You need **Manage Messages** to use automations. Changes save as you edit, and **Cancel** deletes the automation you have open, even one you saved before.
+
+<Frame>
+  <img
+    src="/images/Screenshot-2026-07-07-at-6.35.20-AM.png"
+    alt="Screenshot 2026 07 07 At 6 35 20 AM"
+    title="Screenshot 2026 07 07 At 6 35 20 AM"
+    className="mx-auto"
+  />
+
+  <img src="/images/schedule.png" alt="" className="mx-auto" />
+</Frame>
+
+Select a text or announcement channel, then pick how often it sends. A channel can have up to 2 schedules.
+
+| Frequency                           | How it works                                                                                |
+| ----------------------------------- | ------------------------------------------------------------------------------------------- |
+| Every Day, Every 2 Days, Every Week | Sends at a set time of day. Click **Set Time** and enter a time like `3pm`.                 |
+| Every 15 Minutes up to Every Month  | Sends on a fixed interval, counted from when you save it.                                   |
+| Other                               | Click the interval button and type your own, like `3h`, `90m` or `5d`. At least 15 minutes. |
+
+To send it only one time, turn on **Send Once** and click **Set Time**. You can type things like `tomorrow 3pm`, `May 1 3pm` or `in 2 hours`.
+
+Times use UTC unless you fill in **Timezone** in the same popup, like `Europe/Amsterdam` or `EST`. The menu shows when it will send next, so you can check it before saving. Turn on **Send As Webhook** to send it with a custom name and avatar. You need **Manage Webhooks** for this.
+
+In **Settings** you can set an **Expiry**, which deletes the message after up to 5 minutes, and **Reply To Message**, which sends it as a reply to a message in the same channel. Replies don't work with **Send As Webhook**.
+
+**Every Week** sends on the weekday you save it. So to post a reminder every Monday at 6pm, set it up on a Monday with the time `6pm` and your timezone.
+
+If the channel gets deleted, the schedule is paused. Edit it and pick a new channel to start it again. A schedule also pauses if its template is empty, and a **Send Once** schedule stays in the list as paused after it sends. If a send fails, Kuyo tries again and shows the error in the menu.
+
+You can have up to 5 schedules per server.
+
+## Role Triggers/Welcomes
+
+<Steps>
+</Steps>
+
+To set up role triggers, do `/template automation` and click **Add**, select **Role Trigger** and choose a template.
+
+<Frame>
+  ![Screenshot 2026 07 07 At 6 47 25 AM](/images/Screenshot-2026-07-07-at-6.47.25-AM.png "Screenshot 2026 07 07 At 6 47 25 AM")
+
+  <img src="/images/role-trigger.png" alt="" className="mx-auto" />
+</Frame>
+
+Pick a role, turn on **Send to Channel**, **Send to DMs** or both, and pick when it sends. A new role trigger starts with only **Send to Channel** on, and sends **On Gain and Removal**. **Settings** has the same **Expiry** and **Reply To Message** options as schedules.
+
+| Event               | Sends when              |
+| ------------------- | ----------------------- |
+| On Role Gain        | Someone gets the role.  |
+| On Role Removal     | Someone loses the role. |
+| On Gain and Removal | Both.                   |
+
+A common use is a welcome that only sends once someone is really in. For example, if members get a Member role after **[verification](/verification)** or reaction roles, add a role trigger on that role, switch it to **On Role Gain**, and pick your welcome template.
+
+<Warning>
+  If a role trigger fires more than 15 times in 30 seconds, for example when you give a role to lots of people at once, Kuyo holds the rest for 10 minutes so it doesn't spam. The held messages only go to the channel, not DMs, and it keeps at most 40 waiting.
+</Warning>
+
+You can have up to 5 role triggers per server, and each one watches one role.

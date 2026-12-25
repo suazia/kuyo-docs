@@ -1,0 +1,50 @@
+---
+title: "Message Reposter"
+description: "Shows the content of a message link"
+"og:image": "https://media.kuyo.bot/docs-modules.png"
+sidebarTitle: "Reposter"
+icon: "message-square-quote"
+hideFooterPagination: true
+---
+You can set up Message Reposter in the `/reposter menu`. You need **Manage Server** to use it. It is off by default, so turn it on with the switch in the menu. When someone posts a message link from this server, and if they can see the channel and read its message history, Kuyo shows that message in a container. Links to private threads also need them to be in the thread or have **Manage Threads**. Messages from age-restricted channels are only shown in other age-restricted channels.
+
+<Frame>
+  <img src="/images/message-reposter.png" alt="" className="mx-auto" />
+</Frame>
+
+Kuyo uses the message text, or content from a container (Components V2). If a message has more than one link, only the first one is shown.
+
+## Settings
+
+By default, files on the linked messages are not included. You can turn on Attachments in Settings if you want images and other files on the reposter message. Note that the person who sends the link needs Attach Files permissions.
+
+**Delete Link** will automatically delete the message that contains the message link. Kuyo needs **Manage Messages** for this.
+
+You can enable **Spoiler** so the mirrored text stays hidden until someone clicks it.
+
+If you want Kuyo to tell people when a link cannot be mirrored, turn on **Errors** in **Settings**.
+
+<Frame>
+  <img src="/images/reposter-error.png" alt="" className="mx-auto" />
+</Frame>
+
+## Customizing the card
+
+Click **Customize** in **Settings** if you want to change how the card looks. By default the card shows a timestamp with the date and source channel. You can also show an avatar next to the header.
+
+Under **Separators** you can change the spacing size, and turn the first and second separators on or off.
+
+By default, the **Link** and **Discard** buttons are enabled, and **Delete** and **Pin** are off. **Link** opens the original message, **Discard** deletes the reposter message, **Delete** deletes the original message the link points to and **Pin** pins that message, or unpins it if it is already pinned. **Delete** only shows if both the person who posted the link and Kuyo have **Manage Messages** in the linked message's channel, and **Pin** needs **Pin Messages** the same way. Only the person who posted the link can use **Discard**, **Delete** and **Pin**.
+
+You can turn each button on or off under **Buttons**, and pick if the buttons show emojis, labels or both. To change the emojis on the buttons and the header, click **Emojis** in **Customize**.
+
+## Filter
+
+If you want to control who can trigger a repost, select **Filters** in the menu. Here you can edit **Allow** and **Ignore**.
+
+**Allow**: Only matching messages get mirrored.\
+**Ignore**: Matching messages do not get mirrored.
+
+You can filter by roles, channels, categories and members. **Ignore** also has **Words**, which checks both the message with the link and the text of the linked message.
+
+`/reposter reset` resets every Message Reposter setting for the server.

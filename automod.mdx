@@ -1,0 +1,119 @@
+---
+title: "Automod"
+description: "Catch spam, bad content and raids with your own rules"
+"og:image": "https://media.kuyo.bot/docs-automod.png"
+sidebarTitle: "Basics"
+icon: "shield-check"
+hideFooterPagination: true
+---
+You can set up Automod in the `/automod menu`. Automod is split into modules, like **Member Spam** or **Banned Words**. Each module watches for one thing, and you decide what Kuyo does when it catches something. Each category has its own page: [**Spam**](/automod-spam), [**Content**](/automod-content), [**Links**](/automod-links), [**Media**](/automod-media), [**Discord AutoMod**](/automod-discord) and [**Join Guard**](/automod-join-guard).
+
+<Info>
+  Automod is in early access, so **for now** only servers with a [**subscription**](/subscription) can use it.
+</Info>
+
+The switch on the main menu turns all of Automod on or off, Honeypot included. It's on by default, but every new rule starts off until you add an action to it. You need **Manage Server** to use the `/automod menu`.
+
+<Frame>
+  <img
+    src="/automod-menu.png"
+    alt="Automod Menu"
+    title="Automod Menu"
+    className="mx-auto"
+    style={{ width:"39%" }}
+  />
+</Frame>
+
+## Setup
+
+<Steps>
+  <Step title="Open a module" titleSize="h3">
+    In the `/automod menu`, open the **...** next to a category and pick the module you want, like **Member Spam**. The categories are split over 2 pages, so use the arrows to see the rest. Spam has more modules than fit, so pick **All Spam Filters** to see all of them.
+  </Step>
+
+  <Step title="Add a rule" titleSize="h3">
+    Click **Add Rule** and set the **Trigger**, for example 5 messages in 5 seconds. What you can set here depends on the module.
+  </Step>
+
+  <Step title="Add actions" titleSize="h3">
+    Click **Add Action** and pick what Kuyo should do, like delete the message and time them out. Then turn the rule on with its toggle.
+  </Step>
+</Steps>
+
+<Frame>
+  <img src="/images/spam.png" alt="" className="mx-auto" />
+</Frame>
+
+## More than one rule
+
+A module can have more than one rule, so you can react differently at different levels. When more than one rule in the same module matches, only the strictest one runs.
+
+| Check                                                       | Strictest rule                                            |
+| ----------------------------------------------------------- | --------------------------------------------------------- |
+| Over time, like Member Spam, Join Flood or Discord AutoMod  | The faster rate wins, so 10 messages in 5s beats 5 in 5s. |
+| In one message, like Line Breaks, Caps Lock or Wall of Text | The higher limit wins, so 90% caps beats 70% caps.        |
+| Mentions or Attachment Spam rules with different modes      | The harsher punishment wins.                              |
+
+If two rules are just as strict, the harsher punishment wins. From light to harsh: warn, reaction/image/voice mute, mute or timeout, quarantine, kick, softban and ban.
+
+| Rule   | Trigger           | Actions                               |
+| ------ | ----------------- | ------------------------------------- |
+| Rule 1 | 5 messages in 5s  | Delete Message                        |
+| Rule 2 | 10 messages in 5s | Delete Message, Moderate (1h timeout) |
+
+At 7 messages only Rule 1 runs. At 10 only Rule 2 runs, so give Rule 2 its own **Delete Message** if you still want the messages gone.
+
+This only works for modules with a number to compare: the spam modules except DM Spam, Caps Lock, Wall of Text, Zalgo Text, Mentions, Join Flood and Discord AutoMod. Every other module, like Banned Words, Links, File Types or Join Checks, runs every rule that matches.
+
+If someone keeps tripping a rule, Kuyo counts it as one burst until they stop for 45 seconds. Every message still gets deleted if the rule has **Delete Message**, but their warns go on one case, a punishment they already have isn't given again, and DMs, reports and logs only go out once. A stricter rule can still trip in that time.
+
+## Actions
+
+| Action          | What it does                                                                                                     |
+| --------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Delete Message  | Deletes only that message, their recent messages in that channel (max 100), or all the spam.                     |
+| Send Message    | Sends text or a template in the channel, another channel or their DMs. It can reply, wait and delete itself.     |
+| Moderate        | Gives a punishment like a warn, timeout or ban, with a reason, duration and notes. It opens a normal case.       |
+| Report          | Sends it to your [**report channel**](/reports) so staff can decide.                        |
+| Edit Roles      | Adds, removes, toggles or sets roles.                                                                            |
+| Add Reaction    | Reacts to the message with up to 5 emojis.                                                                       |
+| Lock Channel(s) | Locks every channel, picked channels or the channels the rule hit. Leave **How long** empty to keep them locked. |
+| Fix Name        | Removes the banned part of their nickname, sets a new one or clears it.                                          |
+| Pause Invites   | Stops people from creating invites for a while. 1h by default.                                                   |
+| Pause DMs       | Stops member DMs in the server for a while. 1h by default.                                                       |
+
+**Moderate** can't hardban. By default it also posts the case in the channel, the same way the punishment command does. You can turn that off or make it delete itself after up to 15 minutes with **Case Confirm**.
+
+Not every module has every action:
+
+- **The spam** (in Delete Message) is only on Member Spam, Channel Spam, Cross-Channel Spam, Repeat Messages, Attachment Spam, Mentions and Links.
+- **Fix Name** is only on Bad Names and Join Checks.
+- **Pause Invites** and **Pause DMs** are only on Join Flood, Join Checks and DM Spam. They last up to 24h.
+- Join Flood, Join Checks, DM Spam and Bad Names can't delete or react, since there's no message.
+- **Lock Channel(s)** is only on Join Flood, Join Checks, Member Spam, Channel Spam, Cross-Channel Spam, Repeat Messages, Attachment Spam, DM Spam, Banned Words, Detectors, Mentions, Links, NSFW Links, NSFW Media, Special Channels and Discord AutoMod.
+
+Send Message can wait up to 15 minutes before sending and delete itself after up to 15 minutes. You can add **Send Message** and **Moderate** more than once to a rule, every other action only once.
+
+## Filters
+
+Every rule has its own **Filter**, and the **Filter** on the main menu applies to every rule. Someone has to pass both, so if the main filter ignores your staff role, no rule can catch staff.
+
+Use **Ignore** to skip your staff roles or a channel where spam is fine, or **Allow** to only run a rule in certain places. Each list holds up to 20 roles, channels or categories. In **Allow**, someone has to match every list you set, so a role and a channel means that role in that channel.
+
+New rules have **Bots** turned on in **Ignore**, so bots can't trip them unless you turn it off. The **Moderate** action skips members with one of your moderation bypass roles.
+
+**New member only** limits a rule to new people. Set a **Time in server**, an **Account age** or both, like `3d` or `2w` (max 1 year). With both set, someone has to be new on both to be caught. If you turn it on and leave both empty, it still catches everyone.
+
+<Tip>
+  Put your staff roles in **Ignore** on the main menu filter once, so you don't have to add them to every rule.
+</Tip>
+
+Modules that check what's in a message also check edited and forwarded messages by default. You can turn both off in a rule's **Trigger**. The spam modules always count forwarded messages.
+
+## Commands
+
+`/automod disable` turns off one rule, or all of them at once. Honeypot and Discord's own AutoMod rules stay as they are.
+
+Every module also has its own command that opens it right away, like `/automod spam memberspam`, `/automod links discordinvites` or `/automod join flood`.
+
+`/automod words` and `/automod fetch` manage Discord's own keyword rules, and you can have up to 6 of them. You can also right-click a message and pick **Add to Automod** to add words from it to one of those rules.
