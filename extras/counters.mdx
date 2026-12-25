@@ -1,0 +1,26 @@
+---
+title: "Word Counters"
+description: "Count how many times a word or phrase is said"
+"og:image": "https://media.kuyo.bot/docs-standard.png"
+icon: "whole-word"
+hideFooterPagination: true
+---
+To set up a Word Counter, go into the `/counter menu` and click **Add**, or run `/counter add` with the word. You can have up to 15 counters. You need **Manage Server** for every counter command.
+
+## Editing a counter
+
+Open a counter with `/counter edit` or through the `/counter menu`. From here you can rename what it tracks, pick a word that lowers the count, change how long to wait between hits, and choose what Kuyo replies with (or turn the reply off). You can also use **Toggle Case Sensitive** and **Toggle Count Each**, which counts every time the word shows up in one message instead of once.
+
+The wait is 5 seconds by default and applies to the whole server, so if anyone says the word while the counter is waiting, it does not count. The count never goes below 0, so the lowering word stops there.
+
+<Frame>
+  <img src="/images/extras/counter-example.png" alt="" className="mx-auto" />
+</Frame>
+
+As you can see in the example, the first message is linked to a template and the second message is the default. To learn more about templates and how to create them, click **[here](/messages/templates/creating-a-template)**. You can find a list of variables in `/resources variables`.
+
+## Who and where it counts
+
+Under Filters you can switch between Allow and Ignore. Allow only counts matching channels, categories, roles, members, words or bots. Ignore skips those.
+
+`/counter check` shows the count for one word, `/counter list` shows all of them, and `/counter reset` sets a counter back to 0. `/counter remove` deletes a counter.

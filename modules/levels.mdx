@@ -1,0 +1,144 @@
+---
+title: "Levels"
+description: "Reward users for their activity"
+"og:image": "https://media.kuyo.bot/docs-modules.png"
+icon: "medal"
+hideFooterPagination: true
+---
+To set up the level system, open the `/level menu`. Leveling is off until you turn it on with the switch next to **XP** in the menu. You need **Manage Server** to change anything.
+
+## Level Curves
+
+To select a level curve, go to XP > Curve. Here you can select from 5 presets. If you're coming from MEE6, it is recommended to select their curve. If you are unsure what curves do, you can leave this set to the default. For a visual guide, click on the preview button.
+
+<Frame>
+  <img src="/images/modules/levels-linear.png" alt="" className="mx-auto" />
+</Frame>
+
+You can't customize your own curve, but you can customize the curve multiplier (higher = levels take more XP), the XP rate (setting it to 2 would double the XP you're getting) and the max level.
+
+## Sources & Gates
+
+Sources is where you decide how members earn XP.
+
+Messages turns chat XP on or off. Under **Mode**, pick whether people get XP randomly (a random amount between min and max) or per word. Per word gives the max XP for every different word of 3 or more letters or numbers, up to 20 words, so repeating a word does not add more. Values sets the cooldown (how long before that person can earn from chat again) and the min message length so tiny messages like “ok” don’t count.
+
+Voice enables voice XP and does the same idea for time in voice channels. Values sets how much XP they get each tick, how often those ticks happen, and the minimum members in a call. Under **Anti Farm**, **Muted / Deafened** and **Anti AFK** are both on by default, so muted people don’t earn and long voice sessions give less XP over time (half after 2 hours, a quarter after 4 hours, none after 6 hours). The server's AFK channel never gives voice XP.
+
+Under **Gates** you can choose which channel types people can earn XP in, and set ignored roles, channels, and users.
+
+## Boosters
+
+Here you can add booster roles/channels and enable or disable the `/level vote` [Top.gg](https://top.gg/bot/1494592271218114600/vote) boost. Keeping it enabled is a great way to support Kuyo, but you can also change the multiplier from the default 2x to anything between 0.1x and 5x. You can also reward users with a level boost if they bump your server on Disboard!
+
+To add a booster, click **Add**, pick a role or a channel and set the multiplier. An example use case would be adding the server booster role and giving it a 1.5x level boost. That would give everyone with the server booster role a 1.5x XP boost.
+
+Boosts multiply. If someone voted for Kuyo on [Top.gg](https://top.gg/bot/1494592271218114600/vote) and has the booster role, they get a 3x XP boost (2x times 1.5x, using the examples above). Channel, [Top.gg](https://top.gg/bot/1494592271218114600/vote) and Disboard boosts always count. **Stack** only matters when someone has more than one booster role. With it on, all their role boosts multiply together. With it off, only their highest role boost counts.
+
+## Messages
+
+You can fully customize the level message and the destination.
+
+| Destination   | Explanation                                                     |
+| ------------- | --------------------------------------------------------------- |
+| None          | Level-up messages do not send                                  |
+| Fixed Channel | A set channel                                                   |
+| Same Channel  | The channel the message was sent in that triggered the level up |
+| DM            | DMs the user if they have DMs enabled                           |
+
+Level-up messages are off by default. Nothing sends until you pick a destination and a **Default Message**, or add a **Per Level Message**. If someone jumps several levels at once, only the last level is announced. **Announce From Level** lets you skip the early levels, so a value of 5 means nobody hears about levels 1 to 4.
+
+There are three buttons that each change a different message. **Level Command** changes the `/level rank` card. **Default Message** is what gets sent when someone levels up. **Per Level Message** lets you replace that default for specific levels, and change where it sends. For example, you can skip a level entirely, or use a different message when someone hits level 5. A per level message with no destination of its own uses the server destination, and if that is None it sends in the channel where the person leveled up.
+
+All of these use templates. For help with templates, visit [**this link**](/messages/templates/creating-a-template) or ask in the [**Support Server**](https://discord.gg/SuBappN9eb).
+
+## Level Rewards
+
+Here you can set role rewards. Each level can have up to 5 roles, and you can create up to 25 level reward entries.
+
+With stacking enabled, members keep every reward role they unlock. With stacking disabled, reaching a new reward level removes the previous reward roles and adds the new ones.
+
+## Events
+
+Level events let you run a temporary XP multiplier for the entire server.
+
+Use `/level event` with a rate and a duration (for example 2 and 2h for double XP for two hours). While the event is active, that rate replaces your normal server XP rate. When the time is up, it ends on its own, or you can cancel it early by running `/level event` with `cancel: true`.
+
+<Warning>
+  By default, boosters stack with the event. So a 2x role booster during a 2x event means 4x XP. Set `stacking: false` when you start the event if you don’t want role and channel boosters on top. Top.gg and Disboard boosts still count either way.
+</Warning>
+
+<Frame>
+  <img src="/images/modules/level-event.png" alt="" className="mx-auto" />
+</Frame>
+
+## Migrating from other bots
+
+If you're moving from another leveling bot, you can import XP with `/level import csv` or `/level import mee6`.
+
+Importing levels from MEE6 pulls from its leaderboard, so make sure that it is set to public.\
+If you're using a CSV file, it needs a `user_id` column and an `xp` column for total XP. `id` / `User ID` and `XP` / `total_xp` also work. Example:
+
+```typescript
+user_id,xp
+866817228598149140, 15000
+```
+
+<Note>
+  CSV Limits: 150k rows (150 thousand members). Max file size is 5 MB.
+
+  MEE6 Limits: 150k members
+</Note>
+
+## Other commands
+
+<Columns cols={2}>
+  <Card title="/level rank">
+    Show your level card, or someone else's
+  </Card>
+
+  <Card title="/level boosters">
+    Show the XP boosts that apply to you right now
+  </Card>
+
+  <Card title="/level rewards">
+    List the reward roles for each level
+  </Card>
+
+  <Card title="/level ignore add|remove|list">
+    Manage ignored roles, channels and members
+  </Card>
+
+  <Card title="/level prune">
+    Remove XP data from members who left
+  </Card>
+
+  <Card title="/level set">
+    Set a member's level
+  </Card>
+
+  <Card title="/level xp add|remove|set">
+    Add, remove or set XP
+  </Card>
+
+  <Card title="/level reset">
+    Reset a member's XP (or the entire server)
+  </Card>
+
+  <Card title="/level sync start">
+    Sync reward roles to current levels
+  </Card>
+
+  <Card title="/level next">
+    Show XP needed for the next level
+  </Card>
+
+  <Card title="/level leaderboard">
+    Show the top members (all time, weekly or monthly)
+  </Card>
+
+  <Card title="/level export">
+    Export member XP to a CSV file
+  </Card>
+</Columns>
+

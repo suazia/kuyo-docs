@@ -1,0 +1,67 @@
+---
+title: "Permissions"
+description: "Give people and roles Discord permissions inside Kuyo"
+"og:image": "https://media.kuyo.bot/docs-moderation.png"
+icon: "key-round"
+hideFooterPagination: true
+---
+Permissions lets you give people and roles any Discord permission, but only inside Kuyo. If you give someone **Ban Members**, they can use `/ban` even when their Discord roles don't let them ban. Nothing changes in Discord itself, so they still can't ban people through Discord or through other bots.
+
+You can open the menu with `/permissions menu`, or with the **Permissions** button in the `/settings menu`. Only the server owner and Permissions managers can open it.
+
+<Frame>
+  <img src="/images/moderation/permissions-menu.png" alt="" className="mx-auto" />
+</Frame>
+
+## Groups
+
+Permissions are given out in groups. Click **Add Group** and fill in the form:
+
+- **Name** is what the group is called, like `Moderators` or `Event Team`.
+- **People & Roles** is who gets the permissions. You can pick up to 25 people and roles together.
+- **Permissions** holds the server permissions, like **Ban Members**, **Manage Server** and **Administrator**.
+- **More Permissions** holds the channel permissions, like **Manage Messages**, **Send Messages** and **Move Members**.
+
+<Frame>
+  <img src="/images/moderation/permissions-add-group.png" alt="" className="mx-auto" />
+</Frame>
+
+The menu lists every group with how many people and roles it has and what it gives. Click the edit button next to a group to see all of it, then **Edit** or **Remove**. If two people edit the same group at the same time, the second save is refused, so nobody overwrites a change they haven't seen. Open the group again to get the newest version.
+
+<Info>
+  To see what a permission unlocks before you give it out, filter the [**command list**](https://kuyo.bot/commands) by that permission. It shows every command someone with it can use.
+</Info>
+
+Someone in more than one group gets the permissions of every group they're in. A group only ever adds permissions, it never takes away what Discord already gives them.
+
+## How Kuyo treats them
+
+Kuyo treats a permission you give exactly like the real one, everywhere it checks for one: commands, buttons, menus, forms and the dashboard. AutoMod, slowmode and other features that skip staff skip them too. **Administrator** means every permission, like it does in Discord.
+
+Some things still work like before. Owner-only commands stay owner-only, even for someone with Administrator. Role order still counts, so someone with **Ban Members** can't ban a person whose highest role is above theirs. Kuyo also can't do more than its own Discord role allows, so if Kuyo can't ban in your server, nobody can ban through Kuyo.
+
+A permission you give counts in every channel. Discord's channel settings still apply on top, so if a channel is hidden from someone in Discord, they can't use Kuyo there either.
+
+<Info>
+  A timeout pauses everything someone was given except **Administrator**, the same way Discord does with real permissions. They get it all back when the timeout ends.
+</Info>
+
+When someone leaves the server or gets banned, Kuyo takes them out of every group and the managers list. If they come back, you have to add them again. Roles stay in their groups, so anyone who has the role still gets its permissions.
+
+## Dashboard
+
+Someone you give **Manage Server** or **Administrator** can open your server on the Kuyo dashboard. It shows up in their server list, and they can change settings there like someone with the real permission. If you take it away, they lose access within about 30 seconds.
+
+## Managers
+
+Only the server owner can choose managers, under **Managers**. You can pick people and roles. Managers can add, edit and remove groups and give out any permission, but they can't change who the managers are.
+
+<Warning>
+  A manager can put themselves in a group with **Administrator**, so only make someone a manager if you would trust them with Administrator.
+</Warning>
+
+## Limits
+
+A server can have 25 groups and 10 managers. A [**subscription**](/introduction/subscription) doubles both. Learn more about limits **[here](/introduction/limits)**.
+
+If your server goes over the group limit, for example when a subscription ends, the newest groups stop giving permissions and show **Paused, over the plan's limit**. The oldest ones keep working. Over the managers limit, the managers you already have stay, but you can't add new ones.

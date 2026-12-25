@@ -15,11 +15,11 @@
     "library": "lucide"
   },
   "logo": {
-    "light": "/images/kuyo-icon.png",
-    "dark": "/images/kuyo-icon.png",
-    "href": "/introduction"
+    "light": "/images/kuyo-logo.png",
+    "dark": "/images/kuyo-logo.png",
+    "href": "/introduction/introduction"
   },
-  "favicon": "/images/kuyo-icon.png",
+  "favicon": "/images/kuyo-logo.png",
   "navbar": {
     "links": [
       {
@@ -49,38 +49,38 @@
       {
         "group": "Introduction",
         "pages": [
-          "introduction",
-          "subscription",
-          "limits"
+          "introduction/introduction",
+          "introduction/subscription",
+          "introduction/limits"
         ]
       },
       {
         "group": "Moderation",
         "pages": [
-          "setup",
-          "settings",
-          "punishments",
-          "cases",
-          "predefined-reasons",
-          "escalation",
-          "reports",
-          "appeals",
-          "commands-features",
-          "permissions"
+          "moderation/setup",
+          "moderation/settings",
+          "moderation/punishments",
+          "moderation/cases",
+          "moderation/predefined-reasons",
+          "moderation/escalation",
+          "moderation/reports",
+          "moderation/appeals",
+          "moderation/commands-features",
+          "moderation/permissions"
         ]
       },
       {
         "group": "Automod",
         "pages": [
-          "automod",
-          "automod-spam",
-          "automod-content",
-          "automod-links",
-          "automod-media",
-          "automod-join-guard",
-          "automod-discord",
-          "verification",
-          "honeypot"
+          "automod/automod",
+          "automod/automod-spam",
+          "automod/automod-content",
+          "automod/automod-links",
+          "automod/automod-media",
+          "automod/automod-join-guard",
+          "automod/automod-discord",
+          "automod/verification",
+          "automod/honeypot"
         ]
       },
       {
@@ -89,58 +89,58 @@
           {
             "group": "Templates",
             "pages": [
-              "creating-a-template",
-              "managing-templates",
-              "gallery",
-              "automations"
+              "messages/templates/creating-a-template",
+              "messages/templates/managing-templates",
+              "messages/templates/gallery",
+              "messages/templates/automations"
             ],
             "icon": "layout-template"
           },
           {
             "group": "System Messages",
             "pages": [
-              "welcome-boost",
-              "welcome-cards"
+              "messages/welcome-boost",
+              "messages/welcome-cards"
             ],
             "icon": "party-popper"
           },
-          "auto-responder",
-          "sticky-messages",
-          "chat-revive"
+          "messages/auto-responder",
+          "messages/sticky-messages",
+          "messages/chat-revive"
         ]
       },
       {
         "group": "Modules",
         "pages": [
-          "logging",
-          "levels",
-          "reaction-roles",
-          "autorole",
-          "custom-roles",
-          "panels",
-          "auto-react",
-          "auto-publisher",
-          "social-notifications",
-          "reposter",
-          "counting",
-          "adaptive-slowmode",
-          "text-to-speech"
+          "modules/logging",
+          "modules/levels",
+          "modules/reaction-roles",
+          "modules/autorole",
+          "modules/custom-roles",
+          "modules/panels",
+          "modules/auto-react",
+          "modules/auto-publisher",
+          "modules/social-notifications",
+          "modules/reposter",
+          "modules/counting",
+          "modules/adaptive-slowmode",
+          "modules/text-to-speech"
         ]
       },
       {
         "group": "Extras",
         "pages": [
-          "counters",
-          "virus-scan",
-          "todo"
+          "extras/counters",
+          "extras/virus-scan",
+          "extras/todo"
         ]
       },
       {
         "group": "Other",
         "pages": [
-          "variables",
-          "common-issues",
-          "faq"
+          "other/variables",
+          "other/common-issues",
+          "other/faq"
         ]
       }
     ]
@@ -157,5 +157,207 @@
   "appearance": {
     "default": "dark",
     "strict": true
-  }
+  },
+  "redirects": [
+    {
+      "source": "/introduction",
+      "destination": "/introduction/introduction"
+    },
+    {
+      "source": "/subscription",
+      "destination": "/introduction/subscription"
+    },
+    {
+      "source": "/limits",
+      "destination": "/introduction/limits"
+    },
+    {
+      "source": "/setup",
+      "destination": "/moderation/setup"
+    },
+    {
+      "source": "/settings",
+      "destination": "/moderation/settings"
+    },
+    {
+      "source": "/punishments",
+      "destination": "/moderation/punishments"
+    },
+    {
+      "source": "/cases",
+      "destination": "/moderation/cases"
+    },
+    {
+      "source": "/predefined-reasons",
+      "destination": "/moderation/predefined-reasons"
+    },
+    {
+      "source": "/escalation",
+      "destination": "/moderation/escalation"
+    },
+    {
+      "source": "/reports",
+      "destination": "/moderation/reports"
+    },
+    {
+      "source": "/appeals",
+      "destination": "/moderation/appeals"
+    },
+    {
+      "source": "/commands-features",
+      "destination": "/moderation/commands-features"
+    },
+    {
+      "source": "/permissions",
+      "destination": "/moderation/permissions"
+    },
+    {
+      "source": "/automod",
+      "destination": "/automod/automod"
+    },
+    {
+      "source": "/automod-spam",
+      "destination": "/automod/automod-spam"
+    },
+    {
+      "source": "/automod-content",
+      "destination": "/automod/automod-content"
+    },
+    {
+      "source": "/automod-links",
+      "destination": "/automod/automod-links"
+    },
+    {
+      "source": "/automod-media",
+      "destination": "/automod/automod-media"
+    },
+    {
+      "source": "/automod-join-guard",
+      "destination": "/automod/automod-join-guard"
+    },
+    {
+      "source": "/automod-discord",
+      "destination": "/automod/automod-discord"
+    },
+    {
+      "source": "/verification",
+      "destination": "/automod/verification"
+    },
+    {
+      "source": "/honeypot",
+      "destination": "/automod/honeypot"
+    },
+    {
+      "source": "/creating-a-template",
+      "destination": "/messages/templates/creating-a-template"
+    },
+    {
+      "source": "/managing-templates",
+      "destination": "/messages/templates/managing-templates"
+    },
+    {
+      "source": "/gallery",
+      "destination": "/messages/templates/gallery"
+    },
+    {
+      "source": "/automations",
+      "destination": "/messages/templates/automations"
+    },
+    {
+      "source": "/welcome-boost",
+      "destination": "/messages/welcome-boost"
+    },
+    {
+      "source": "/welcome-cards",
+      "destination": "/messages/welcome-cards"
+    },
+    {
+      "source": "/auto-responder",
+      "destination": "/messages/auto-responder"
+    },
+    {
+      "source": "/sticky-messages",
+      "destination": "/messages/sticky-messages"
+    },
+    {
+      "source": "/chat-revive",
+      "destination": "/messages/chat-revive"
+    },
+    {
+      "source": "/logging",
+      "destination": "/modules/logging"
+    },
+    {
+      "source": "/levels",
+      "destination": "/modules/levels"
+    },
+    {
+      "source": "/reaction-roles",
+      "destination": "/modules/reaction-roles"
+    },
+    {
+      "source": "/autorole",
+      "destination": "/modules/autorole"
+    },
+    {
+      "source": "/custom-roles",
+      "destination": "/modules/custom-roles"
+    },
+    {
+      "source": "/panels",
+      "destination": "/modules/panels"
+    },
+    {
+      "source": "/auto-react",
+      "destination": "/modules/auto-react"
+    },
+    {
+      "source": "/auto-publisher",
+      "destination": "/modules/auto-publisher"
+    },
+    {
+      "source": "/social-notifications",
+      "destination": "/modules/social-notifications"
+    },
+    {
+      "source": "/reposter",
+      "destination": "/modules/reposter"
+    },
+    {
+      "source": "/counting",
+      "destination": "/modules/counting"
+    },
+    {
+      "source": "/adaptive-slowmode",
+      "destination": "/modules/adaptive-slowmode"
+    },
+    {
+      "source": "/text-to-speech",
+      "destination": "/modules/text-to-speech"
+    },
+    {
+      "source": "/counters",
+      "destination": "/extras/counters"
+    },
+    {
+      "source": "/virus-scan",
+      "destination": "/extras/virus-scan"
+    },
+    {
+      "source": "/todo",
+      "destination": "/extras/todo"
+    },
+    {
+      "source": "/variables",
+      "destination": "/other/variables"
+    },
+    {
+      "source": "/common-issues",
+      "destination": "/other/common-issues"
+    },
+    {
+      "source": "/faq",
+      "destination": "/other/faq"
+    }
+  ]
 }

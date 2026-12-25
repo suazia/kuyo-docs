@@ -1,0 +1,50 @@
+---
+title: "Common Issues"
+description: "Fixes for common problems with Kuyo"
+"og:image": "https://media.kuyo.bot/docs-standard.png"
+icon: "wrench"
+hideFooterPagination: true
+---
+## Kuyo doesn't reply to any of my messages
+
+Check these in order:
+
+1. Kuyo is in the server and online. Check **[Kuyo's status page](https://kuyo.bot/status)** and **[Discord's status page](https://discordstatus.com/)**.
+2. Make sure Kuyo has the right permissions, both in role and channel settings.
+3. The channel, role or user is not ignored with /block. Check `/block menu`. Blocked users do not get a reply, so slash commands may look like they failed.
+4. The command you're trying to run is not disabled, restricted or on cooldown, and its feature is not turned off with `/feature`. You can see this in `/settings menu`.
+5. Nobody set `/commands only` to a different user, role or channel. While it is set, everyone else gets a message saying the bot is restricted to that target.
+
+If Kuyo is still unresponsive, feel free to join the **[Support Server](https://discord.gg/SuBappN9eb)** and ask for help.
+
+## Kuyo can't moderate someone or give out a role
+
+Make sure Kuyo's role is at the top of the role list. Kuyo cannot moderate anyone whose highest role is the same as or higher than its own. To punish someone, your own highest role also has to be above theirs, unless you are the server owner. Nobody can punish the server owner with Kuyo.
+
+<Frame>
+  <img src="/images/role-order.png" alt="" className="mx-auto" />
+</Frame>
+
+## A slash command is not showing up
+
+Go into your server settings, Integrations and select Kuyo. This will show Kuyo's top level commands, meaning grouped commands like `/template menu` are controlled with `/template`.\
+Select the command and make sure there are no overrides that only make it work in a channel or that lock it to a user or role. At the top of the list, you can control every single command, make sure this is set to **@everyone** and **All Channels**.
+
+## An emoji does not show up in my template
+
+Make sure you copied the markdown, not the `:emojiname:`. You can get the markdown by sending the emoji, right-clicking on that message and clicking `Copy Text`. Markdown looks like this \<:kuyo\_green:1549917293449056308>. If you did this and it's still not displaying, make sure that Kuyo has **Use External Emojis** enabled and that Kuyo is in the server the emoji is from.
+
+## A mute or quarantine role is not working
+
+1. Make sure you have a role set, go to `/settings menu`, select **Moderation**, **Punishments** and select the punishment, then **Role Actions**. For quarantine, go to `/settings menu`, **Moderation**, **Quarantine** and click **Edit**.
+2. Make sure your channel and role permissions are set correctly. \
+   **Role Permissions**: Mute role must have permissions cleared. Any role they have can have Send Messages. \
+   **Channel Permissions**: Any role they have must have Send Messages set to neutral. Muted must have Send Messages denied.\
+   For Reaction Mute it would be Add Reactions, and so on.
+   <Frame>
+     <img src="/images/other/channel-permissions.png" alt="" className="mx-auto" />
+   </Frame>
+
+<Info>
+  You can rerun the **/setup mute** and **/setup quarantine** commands, even if you ran them before. Kuyo sets the role's permissions again on every category and on every channel that isn't synced to its category, which might fix your issue.
+</Info>

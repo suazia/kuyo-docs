@@ -1,0 +1,83 @@
+---
+title: "Case Management"
+description: "View, edit and transfer punishment cases"
+"og:image": "https://media.kuyo.bot/docs-moderation.png"
+sidebarTitle: "Cases"
+icon: "folder"
+hideFooterPagination: true
+---
+Cases are the history of punishments in your server. Every time someone punishes a member with Kuyo it creates a case automatically.
+
+## Manual Discord actions
+
+Discord's own right click ban / kick / timeout does not create a case, until you enable it.\
+Under **Moderation** > **General**, there are three toggles (all off by default):\
+\- Create case on manual ban or unban\
+\- Create case on manual kick\
+\- Create case on manual timeout or untimeout\
+Turn those on if you want staff actions through Discord logged as well. Actions done by other bots count as manual too. With **DM user on manual case** on, Kuyo sends your normal punish DM for these cases too, as long as the user still shares a server with Kuyo.
+
+## Viewing a case
+
+`/case info` by itself opens your most recent case in that server.\
+`/case info number: 12` opens case #12.\
+`/case info user: xenonsc` opens that user's latest case.\
+`/case info user: xenonsc punishment: ban` opens that user's latest ban case.
+
+<Frame>
+  <img src="/images/moderation/case-info.png" alt="Case Info" title="Case Info" className="mx-auto" />
+</Frame>
+
+| Button | What it does                                                                                            |
+| ------ | ------------------------------------------------------------------------------------------------------- |
+| Transcript icon | Show the chat transcript, if created on punish.                                                |
+| Edit   | Change reason, notes, duration or **Appealable** on an open case. After saving, pick **Notify** or **Don't Notify** to decide if the user gets a DM. Closed cases can't be edited. |
+| Close  | Finish the case. For bans, mutes, timeouts, quarantines, and warns, closing also undoes the punishment. You confirm with **Yes, Close**. |
+| Reopen | Shows when the case is already closed. This does not punish the user again.                             |
+| Delete | Removes the case from history, this cannot be undone. If the punishment is still active, you can end it too (like **Unban And Delete**), or click **Just Delete** to keep it. Only the server owner can delete hardban cases. |
+| Proof  | Open proof for the case, or add proof.                                                                  |
+| Cases  | Shows a list of that user's cases.                                                                       |
+
+## Case list
+
+`/case list` lists the server's cases. You can filter it by user or punishment, or click **Search**.
+
+<Frame>
+  <img src="/images/moderation/case-list.png" alt="Case List" title="Case List" className="mx-auto" />
+</Frame>
+
+You can also skip the buttons. `/case close`, `/case edit` and `/case delete` work on a case number, or on your latest case if you leave it out. `/case close` reopens a case that is already closed. `/case clear` deletes every case of a member. All `/case` commands need **Manage Messages**.
+
+| Tab     | Meaning                                |
+| ------- | -------------------------------------- |
+| All     | Every case (that isn't deleted)        |
+| Active  | Still in effect (open, timer not done) |
+| Expired | Timed cases whose timer already ended  |
+| Yours   | Cases you issued                       |
+
+## Proof
+
+Proof is evidence on a case.\
+Just `/proof add attachment: / content:` adds it to your latest case. Otherwise include a `case` number. You can add an image, a file, a link, or text. `/proof view` shows the proof on a case and `/proof remove` removes one by its number.
+
+| Limit                   | Cap                                           |
+| ----------------------- | --------------------------------------------- |
+| Total proof per case    | 25                                            |
+| Images and files        | 20 uploads together                           |
+| Links                   | 20                                            |
+| Text                    | 20                                            |
+| Files inside one upload | 10 (Discord max)                              |
+| File size               | 10 MB per file, 25 MB per proof, 120 MB per case |
+| Uploads per server      | 400 a day                                     |
+
+## Transferring a Case
+
+You can transfer a case from one user to another with `/case transfer`. If punish is set to true, Kuyo moves the open punishments too: **from_user** gets them lifted and **to_user** gets punished for all the open cases that were transferred. You can select up to 25 cases to transfer at once. With punish on, only the server owner can move a hardban, and **to_user** has to be in the server unless the open cases are all bans.
+
+## Chat Transcripts
+
+<Frame>
+  <img src="/images/moderation/chat-transcript.png" alt="Chat Transcript" title="Chat Transcript" className="mx-auto" />
+</Frame>
+
+When you punish someone you have the option to create a chat transcript of their most recent messages (400, up to 3 days). This only works if message logging is on. You can view the transcript by doing `/case info` and clicking on the transcript button in the first container.

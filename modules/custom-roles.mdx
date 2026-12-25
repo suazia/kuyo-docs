@@ -1,0 +1,33 @@
+---
+title: "Custom Roles"
+description: "Let members make their own roles"
+"og:image": "https://media.kuyo.bot/docs-modules.png"
+icon: "palette"
+hideFooterPagination: true
+---
+
+To set up custom roles, go into the `/customrole settings` and select a role you want the custom roles to be placed under with the **Stack Under** setting. 
+
+<Frame>
+  ![Customrole Settins](/images/modules/customrole-settings.png "Customrole Settins")
+</Frame>
+
+You need **Manage Server** for the settings and for `/customrole link`, `unlink` and `sync`. Kuyo needs **Manage Roles**, and the role has to be below Kuyo's top role. It also has to be below your own top role, unless you own the server.
+
+Then pick up to 25 roles under **Allowed** to control who can create custom roles, like server boosters, people that have a server subscription, etc. Members can't make or edit a custom role until both **Stack Under** and **Allowed** are set.
+
+Each member can have 1 custom role by default. You can raise this up to 10 in **Limits**, and block words in role names with **Filter**. Filter words are separated by commas, and they block any name that contains them, so `mod` also blocks `moderator`.
+
+Members can use `/customrole create` to create a role, `/customrole edit name`, `/customrole edit color` or `/customrole edit icon` to edit their role and `/customrole remove` to remove their role. For the color they can use a hex code, a color name, two colors for a gradient, or `holographic`. For the icon they can use an image link or an emoji, or `clear` to remove it. A name can't match a role that already exists.
+
+Each member can make 3 custom roles a day, and the whole server can make 50 a day. Kuyo also stops making them once the server has 245 roles, so there is room left for your staff.
+
+To give a member a role that already exists so they can edit it, use `/customrole link`. `/customrole unlink` takes it back. The member needs one of your Allowed roles first, and only an admin can link a role with moderation permissions. A linked role counts toward the member's limit, and `/customrole remove` on a linked role only takes it off them.
+
+<Info>
+  To use role icons your server needs to be **Boost Level 2** or higher.
+
+  To use gradient or holographic roles your server needs to have **Enhanced Role Colors** enabled.
+</Info>
+
+If someone loses every Allowed role or leaves the server, Kuyo takes their custom roles off right away and deletes them a day later. A role isn't deleted while someone else still has it. Linked roles only get taken off, never deleted. If, for whatever reason, Kuyo did not automatically delete a role, you can run `/customrole sync start`. A sync deletes up to 25 roles at a time, so run it again if more are left. `/customrole sync cancel` stops a sync that is running.

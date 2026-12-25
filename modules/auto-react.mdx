@@ -1,0 +1,61 @@
+---
+title: "Auto React"
+description: "React to messages that match a trigger"
+"og:image": "https://media.kuyo.bot/docs-modules.png"
+icon: "smile-plus"
+hideFooterPagination: true
+---
+
+Open the `/autoreact menu` and **Create** a rule.
+
+<Frame>
+  ![Autoreact Menu](/images/modules/autoreact-menu.png "Autoreact Menu")
+</Frame>
+
+You need **Manage Channels** and **Manage Messages** to use it, and Kuyo needs **Add Reactions** and **Read Message History**. You can have up to 18 rules, with up to 12 triggers each. A new rule doesn't react to anything until you give it at least one emoji.
+
+## Match Type
+
+<Tabs>
+  <Tab title="Exact">
+    The whole message has to be exactly the trigger.\
+    Example: **hello** only matches `hello`, not `hello there`.
+  </Tab>
+
+  <Tab title="Wildcard">
+    Wildcard matches a pattern. `*` is any text, `?` is one character.\
+    Example: **welcome \*** matches `welcome here` but not `welcome`. **ok?** matches `oki` and `ok!` but not `ok` or `okay`.
+  </Tab>
+
+  <Tab title="Contains">
+    The trigger can appear anywhere in the message, even inside another word. This is the default for new rules, and the trigger needs at least 2 characters.\
+    Example: **hello** matches `hello`, `say hello`, and `hello there`, and **hi** also matches `this`.
+  </Tab>
+</Tabs>
+
+Case Sensitive is off by default. Two rules can't use the same trigger.
+
+## Reactions and variations
+
+A rule can have up to 4 reaction emojis, each added in order.
+
+If you want variations, you can set them up with **Variations** in the **...** menu and add up to 4 emojis. Kuyo then reacts with one of them at random instead of your normal reactions, so the same emoji can come up twice in a row.
+
+## Filters
+
+Select **Filters** if you want to limit who or what can trigger the rule.
+
+**Allow**: Only matching messages can trigger the rule.\
+**Ignore**: Matching messages never trigger it.
+
+You can filter by roles, members, channels, categories, attachments and links. **Ignore** also has **Words**, so messages with those words never trigger it. With **Switch to And** and **Switch to Or** you pick if a message has to match every filter or just one.
+
+Kuyo doesn't react to bots and webhooks by default. You can turn on **React to Bots** and **React to Webhooks** in the rule's **...** menu.
+
+## Cooldown and priority
+
+By default a rule waits 15 seconds before it can trigger again. You can change this in **Cooldown**, from 5 seconds to 1 hour. The cooldown counts for the whole server, so one person triggering the rule starts it for everyone.
+
+**Priority** decides which rule runs first when more than one matches. Lower numbers run first, and new rules start at 100.
+
+In **Settings**, **Multi Fire** lets up to 2 rules react to the same message. With it off, only one does.

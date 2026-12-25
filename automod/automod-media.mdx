@@ -1,0 +1,25 @@
+---
+title: "Media"
+description: "Block file types and keep channels to one kind of message"
+"og:image": "https://media.kuyo.bot/docs-automod.png"
+icon: "image"
+hideFooterPagination: true
+---
+You can find these modules in the `/automod menu` under **Media**. If you haven't set up a rule before, read [**this page**](/automod/automod) first.
+
+| Module           | What it does                                                                                                                |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| File Types       | Blocks files by type, like videos or programs, or by file ending, like `exe`.                                               |
+| Special Channels | For channels that should only have one kind of message, like an art channel with only images. Anything else trips the rule. |
+| NSFW Media       | Images Discord flags as explicit, gore or self-harm. You can pick which ones count.                                         |
+
+File Types sorts files into Images, GIFs, Videos, Audio, Text, Documents, Archives, Programs and Other. Under **Other file endings** you can add up to 20 endings of your own.
+
+In Special Channels, pick everything the channel may have under **What is allowed**, like Text, Emojis, Links or Images. Anything you didn't pick trips the rule, and if you pick nothing the rule catches nothing.
+
+Discord sometimes flags an image a moment after it's posted, so keep **Edited messages** on in the NSFW Media **Trigger**.
+
+<Warning>
+  Add the channel to **Allow** in the rule's **Filter**, otherwise Special Channels runs in every channel.
+</Warning>
+

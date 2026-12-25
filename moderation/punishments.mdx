@@ -1,0 +1,85 @@
+---
+title: "Punishments"
+description: "Every punishment command and the permission it needs"
+"og:image": "https://media.kuyo.bot/docs-moderation.png"
+icon: "shield"
+hideFooterPagination: true
+---
+## Ban (Ban Members)
+
+| Command      | What it does                                                                               |
+| ------------ | ------------------------------------------------------------------------------------------ |
+| /ban         | Bans a member. Optional duration, you can purge their messages up to 7d.                   |
+| /unban       | Removes a ban.                                                                             |
+| /softban     | Bans a member and then instantly unbans. Used to wipe messages of a user.                  |
+| /hardban     | Permanent ban with no DM. Only the server owner can ban and unban this.                    |
+| /mass ban    | Bans multiple users. Max 5000, or 200 with a duration. Server owner only by default.       |
+| /time ban    | Ban everyone who joined within a 1m-24h window. Max 5000, or 200 with a duration. Administrator. |
+| /mass export | Exports your ban list to a CSV file. Up to 10,000 bans.                                    |
+| /mass import | Bans everyone in a ban export file (up to 10,000 users, 1 MB). Server owner only by default. |
+
+## Kick (Kick Members)
+
+| Command    | What it does                                                      |
+| ---------- | ----------------------------------------------------------------- |
+| /kick      | Removes a member from the server. They can rejoin with an invite. |
+| /mass kick | Kicks multiple members from the server. Max 50. Administrator.    |
+| /time kick | Kicks everyone who joined within a 1m-24h window. Max 50. Administrator. |
+
+## Mute (Moderate Members)
+
+| Command             | What it does                                              |
+| ------------------- | --------------------------------------------------------- |
+| /mute               | Mutes a member. Uses Discord's timeout unless you switch mute to a role in `/setup mute`. |
+| /unmute             | Removes a mute.                                           |
+| /mass mute          | Mutes multiple members. Max 50.                           |
+| /time mute          | Mutes everyone who joined within a 1m-24h window. Max 50. |
+| /reactionmute       | Revokes reaction permissions.                             |
+| /unreactionmute     | Restores reaction permissions.                            |
+| /mass reactionmute  | Max 50.                                                   |
+| /imagemute          | Revokes attach files, embed links and external emoji and sticker permissions. |
+| /unimagemute        | Restores those permissions.                               |
+| /mass imagemute     | Max 50.                                                   |
+| /voicemute          | Revokes speak, stream, soundboard and voice message permissions. |
+| /unvoicemute        | Restores those permissions.                               |
+| /mass voicemute     | Max 50.                                                   |
+| /timeout            | Timeout a member using Discord's timeout feature.         |
+| /untimeout          | Undo a timeout.                                           |
+
+## Quarantine (Moderate Members)
+
+| Command          | What it does                                                                   |
+| ---------------- | ------------------------------------------------------------------------------ |
+| /quarantine      | Revokes view channel permissions for every channel but the quarantine channel. |
+| /unquarantine    | Restores view channel permissions.                                             |
+| /mass quarantine | Max 50.                                                                        |
+| /time quarantine | Quarantine everyone who joined within a 1m-24h window. Max 50.                 |
+
+## Warn (Manage Messages)
+
+| Command     | What it does                                              |
+| ----------- | --------------------------------------------------------- |
+| /warn       | Warns a member.                                           |
+| /unwarn     | Unwarns a member.                                         |
+| /clearwarns | Clears all warns for a member.                            |
+| /mass warn  | Warns multiple members. Max 50.                           |
+| /time warn  | Warns everyone who joined within a 1m-24h window. Max 50. |
+
+## Mass Undo
+
+| Command      | What it does                                                         |
+| ------------ | -------------------------------------------------------------------- |
+| /mass unban  | Undoes a recent mass ban, or unbans a list of users. Administrator.  |
+| /mass unmute | Undoes a recent mass mute, or unmutes a list of members.             |
+| /mass unwarn | Undoes a recent mass warn, or removes the latest warn of each user.  |
+| /mass cancel | Stops a mass action that is still running, including a mass undo.    |
+
+`/mass unquarantine`, `/mass unreactionmute`, `/mass unimagemute` and `/mass unvoicemute` work the same way. Each one needs the same permission as the punishment it undoes. When you undo a recent one, the list shows the last 25 mass actions of that kind from the past 30 days that haven't been undone yet.
+
+`/mass cancel` works for the person who started the action, anyone with **Manage Server**, or anyone who has the permission for that action.
+
+## Options
+
+Most punish commands take a few extra options. `duration` sets how long it lasts, and `dm` overrides your DM settings for that one punishment. `notes` are only shown to staff, and `proof_file` or `proof_text` adds proof to the case. `chat_transcript` saves their recent messages, and `appealable` decides if they can appeal it. `/ban` and `/softban` also have `delete_messages`, which deletes up to 7 days of their messages.
+
+The [setup](/moderation/setup) page shows how to set up every mute type and quarantine.

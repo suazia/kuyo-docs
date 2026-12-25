@@ -1,0 +1,16 @@
+---
+title: "Virus Scan"
+description: "Check links, files and hashes for malware"
+"og:image": "https://media.kuyo.bot/docs-standard.png"
+icon: "bug"
+hideFooterPagination: true
+---
+You can open Virus Scan with `/virusscan` or by right-clicking on a message that contains a file or link.
+
+`/virusscan` with nothing filled in opens a menu with **Link**, **File** and **Hash**. There you can pick which sources check a link: VirusTotal, Google Safe Browsing, URLhaus and urlscan. When you scan a file from the menu, you can turn on **Hash Lookup Only** so it is checked without uploading. Files can be up to 8 MB. For a hash, paste a SHA256 hash.
+
+If you give `/virusscan` a link, a file or a message link from your server, it scans it right away. Links are checked with VirusTotal, Google Safe Browsing and URLhaus, and files are uploaded to VirusTotal. Right-clicking a message works the same way and scans its first file, or its first link if it has no file.
+
+<Frame>
+  <img src="/images/extras/virus-scan.png" alt="" className="mx-auto" />
+</Frame>

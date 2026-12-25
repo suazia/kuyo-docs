@@ -1,0 +1,104 @@
+---
+title: "Welcome Cards"
+description: "Welcome new members with an image made just for them"
+"og:image": "https://media.kuyo.bot/docs-messages.png"
+hideFooterPagination: true
+---
+A welcome card is a picture Kuyo makes for each new member, with their profile picture and name on it. You pick a design once, and every member who joins gets their own card.
+
+<Frame>
+  <img src="/images/messages/welcome-card.png" alt="" className="mx-auto" />
+</Frame>
+
+Cards are part of welcome messages, so you add them in the `/system welcome menu`, and you need **Manage Server**. How welcome messages work is explained **[here](/messages/welcome-boost)**.
+
+<Info>
+  Kuyo needs **Attach Files** in your welcome channel. Without it, the welcome still sends, but without the card.
+</Info>
+
+## Two ways to use a card
+
+You can send the card on its own, or put it inside a welcome template so it has text around it.
+
+<Tabs>
+  <Tab title="Card on its own">
+    The welcome is just the card, with nothing else.
+
+    **For a new welcome**, click **Add**, pick your channels and click **Next**. Then click **Use Card** instead of picking a template.
+
+    **For a welcome you already have**, click the pencil next to it, click **Template**, and then **Use Card**.
+  </Tab>
+
+  <Tab title="Inside a template">
+    The card shows inside your own template, so you can have text, buttons or an embed with it.
+
+    First click the pencil next to your welcome, click **Welcome Card**, and pick a design.
+
+    Then add `{welcome.card}` to your template where the card should show. In an embed, put `{welcome.card}` in the image or thumbnail URL box. For template help, visit **[this link](/messages/templates/creating-a-template)**.
+  </Tab>
+</Tabs>
+
+### Cards in variations
+
+Variations are extra versions of your welcome that Kuyo takes turns with, explained **[here](/messages/welcome-boost)**. There are two ways to use a card in one:
+
+- **A variation that is only a card.** Click **Add Variation**, then **Use Card**, and pick a design. When Kuyo picks this variation, the new member gets just that card.
+- **A variation with a template.** If its template has `{welcome.card}`, it shows the same card as your main welcome. To give it a different design, open **Variations**, choose **Edit a variation card** and pick the variation.
+
+Cards also work with **Send as DM** and **Webhook**. Goodbye and boost messages can't have cards.
+
+## Picking a design
+
+The designs are sorted into three tabs: **Cards** has 15, **Tickets** has 10 and **Transparent** has 18. Transparent designs have no background, so they look like they sit right in the chat. Each tab shows a picture of all its designs with their numbers, and you pick one from **Pick a Design**.
+
+Vinyl, Notification, Split Avatars and the transparent Polaroid also show your server's icon.
+
+## Editing a card
+
+After you pick a design, the card editor opens. The preview uses your own name and avatar, so you see what a new member would get. Everything you change saves right away, so just click **Done** when you're finished.
+
+To see a real one, click **Test** on the welcome's page. Kuyo sends the welcome with you as the new member.
+
+Everything below is in the **Change the Card** dropdown.
+
+| Option              | What it does                                                                                                                                                       |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Edit Text           | Change the words on the card. Each box is named after where it sits on the card, like **Name** or **Line under the name**. Leave a box empty to get the design's text back. Most boxes fit 60 characters. |
+| Fonts               | **Main font** is for names and big headlines. **Detail font** is for small labels, and not every design has it. **Default** is the design's own font.                  |
+| Colors              | Pick a color with the color picker. It opens on the design's own color, or on your color if you changed it. Empty the picker to go back to the design's color. If your color would be hard to read on the card, Kuyo uses black or white instead. |
+| Time Zone           | Only on designs that show a date or time. Type a city like `Europe/Berlin`, or `EST`, or `UTC+2`. Empty means UTC. Lockscreen, Chat Bubbles and Concert can also show a 12 hour clock. |
+| Switch to Dark Mode | Only on Chat Bubbles, which is light by default.                                                                                                                    |
+| Upload Picture      | Put your own picture in the design. See **Pictures** below.                                                                                                         |
+| Change Design       | Pick a different design. The text, fonts and colors change to the new design's own. Your time zone and picture stay if the new design uses them.                     |
+| Reset Card          | Undo your changes to this design: the text, fonts, colors and picture. The time zone stays.                                                                        |
+| Remove Card         | Only for cards inside a template. It takes the card out, so `{welcome.card}` shows nothing.                                                                        |
+
+You can use these variables in the card's text, so every member gets their own:
+
+| Variable          | What it shows                             |
+| ----------------- | ----------------------------------------- |
+| `{user}`          | The member's display name.                |
+| `{user.name}`     | The member's username.                    |
+| `{server.name}`   | Your server's name.                       |
+| `{member.count}`  | How many members you have, like 4,812.    |
+| `{join.position}` | Which member they are, like 4,812th.      |
+| `{date}`          | Today's date, like 17 Dec 2026.           |
+| `{time}`          | The time right now, like 18:48.           |
+
+If a name has emoji or letters from another alphabet, Kuyo still shows them, using a backup font for those letters.
+
+## Pictures
+
+Some designs have a photo in them, and you can swap it for your own. Choose **Upload Picture** in the editor and send a PNG, JPEG, WebP or GIF, up to 8 MB. Kuyo crops it to fit, and a GIF only keeps its first frame. **Remove Picture** brings back the design's own photo.
+
+| Tab     | Designs that take a picture                                       |
+| ------- | ----------------------------------------------------------------- |
+| Cards   | Lockscreen, Polaroid, Retro Window, Label Maker, Sticker, Minimal |
+| Tickets | Night Train, Orbital, Glass Sky, Pixel, Concert                   |
+
+A server can keep up to 20 uploaded pictures. When you reach 20, Kuyo deletes the ones no card uses anymore. If all 20 are still on cards, remove a picture from one of them first.
+
+## Good to know
+
+- If Kuyo can't make the card in time, for example when it is very busy, the welcome sends without it. A welcome that is only a card sends a short text instead: `welcome to {server.name}, {user.mention}`.
+- If Kuyo is missing **Attach Files** in the welcome channel, the card editor tells you which channel.

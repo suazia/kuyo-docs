@@ -1,0 +1,30 @@
+---
+title: "Template Gallery"
+description: "Browse public templates and import them to your collection, or publish your own templates"
+"og:image": "https://media.kuyo.bot/docs-messages.png"
+hideFooterPagination: true
+---
+## Adding to the Gallery
+
+For a template to be added to the gallery, you need to change the visibility from **Private** (the default) to **Public**.
+
+Open the template editor and click on the **Private** button at the top.
+
+<Frame>
+  <img src="/images/messages/private.png" alt="" className="mx-auto" />
+</Frame>
+
+This will send an ephemeral message. Click **Make Public**, type the name you want it to have in the gallery and select a category. If you leave the name empty, the gallery uses the template name. Once it's public, the same button lets you **Change Name**, **Change Category** or **Make Private**.\
+You can also use the `/template status` command. It asks for the same name and category.
+
+When you save changes to a public template, the gallery copy updates too. You can only publish your own templates, and empty templates can't be published.
+
+## Browsing the Gallery
+
+Browse public templates with `/template gallery`, where you can search, sort and filter by category, type or user. Importing a template into your Server Templates needs **Manage Messages**.
+
+You can preview a template before you import it. When you import, pick where the copy goes, your **User Collection**, your **Server Collection** or both, and give the copy a name.
+
+<Info>
+  Imported templates never keep their role or send actions. Those buttons are set to **None**, so you need to set them up again in the editor.
+</Info>
